@@ -11,10 +11,15 @@ window.LOTS = [
     "region": "Nariño, Colombia",
     "myNotes": "",
     "flavorNotes": "Honeycrisp apple, butterscotch, cherry, vanilla",
-    "scores": null,
+    "scores": {
+      "acidity": 8.5,
+      "sweetness": 8,
+      "balance": 9,
+      "flavor": 8.5
+    },
     "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "method": "OREA Baby O",
+    "impression": "Round, creamy body — very drinkable, with a long, pleasant finish. Very nice first impression!"
   },
   {
     "day": 2,
