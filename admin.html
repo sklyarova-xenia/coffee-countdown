@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Coffee Countdown — админка</title>
+<style>
+  :root{
+    --bg:#f7ecd9; --card:#fffaf0; --card-2:#f1e1c3; --fg:#2b1810; --muted:#8a6f58;
+    --accent:#7a1f3d; --rgold:#a8692f; --rgold-soft:#cf9a56; --border:#e3d2b4;
+    --ok:#2f6b3a; --err:#a3261f; color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#1c130f; --card:#2a1d17; --card-2:#33241a; --fg:#f4e9da; --muted:#b89d85;
+      --accent:#e2688f; --rgold:#d89a56; --rgold-soft:#9c6a36; --border:#47352a;
+      --ok:#7cc48a; --err:#f08a80; color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1c130f; --card:#2a1d17; --card-2:#33241a; --fg:#f4e9da; --muted:#b89d85;
+    --accent:#e2688f; --rgold:#d89a56; --rgold-soft:#9c6a36; --border:#47352a;
+    --ok:#7cc48a; --err:#f08a80; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,'Inter',sans-serif;
+    padding:20px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
+  .wrap{max-width:720px;margin:0 auto}
+  h1{font:600 22px/1.2 Georgia,'Fraunces',serif;margin:0 0 4px}
+  h2{font:600 17px/1.3 Georgia,'Fraunces',serif;margin:0 0 10px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .card{background:var(--card);border:1.5px solid var(--rgold);border-radius:10px;padding:16px;margin-bottom:16px}
+  label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+  input[type=text],input[type=password],input[type=number],textarea,select{
+    width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 10px}
+  textarea{min-height:90px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--rgold-soft);outline-offset:0}
+  button{font:600 14px/1 system-ui,sans-serif;border-radius:8px;padding:11px 14px;cursor:pointer;border:1.5px solid var(--accent);
+    background:var(--accent);color:#fff}
+  button.ghost{background:transparent;color:var(--accent)}
+  button.quiet{background:transparent;border-color:var(--border);color:var(--muted)}
+  button:disabled{opacity:.5;cursor:default}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .hidden{display:none !important}
+  .msg{font-size:13px;margin-top:10px;min-height:1em}
+  .msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
+  .tabs{display:flex;gap:6px;margin:0 0 16px;border-bottom:1px solid var(--border)}
+  .tabs button{background:transparent;border:none;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);padding:10px 8px}
+  .tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+  .days{display:flex;flex-direction:column}
+  .day{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid var(--border);cursor:pointer}
+  .day:first-child{border-top:none}
+  .day .n{width:52px;flex:none;font-weight:700;color:var(--rgold);font-size:13px}
+  .day .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:99px;
+    background:var(--card-2);color:var(--muted)}
+  .chip.scored{background:var(--accent);color:#fff}
+  .chip.today{background:transparent;border:1px solid var(--rgold);color:var(--rgold)}
+  .scores{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media (max-width:480px){ .scores{grid-template-columns:repeat(2,1fr)} }
+  .check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--fg);font-weight:500}
+  .check input{width:20px;height:20px;accent-color:var(--accent)}
+  .total{font:700 28px/1 Georgia,serif;color:var(--accent);margin-top:14px}
+  .total small{font:500 14px system-ui;color:var(--muted)}
+  details{margin-top:12px;border:1px dashed var(--border);border-radius:8px;padding:8px 10px}
+  summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
+  .hint{font-size:12.5px;color:var(--muted);margin:5px 0 4px}
+  .hint button{padding:4px 8px;font-size:12px;margin-left:6px}
+  pre.fmt{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:12.5px;white-space:pre-wrap;margin:8px 0 0}
+  .parsed{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .parsed .p{border:1px solid var(--border);border-radius:8px;padding:10px;font-size:13.5px}
+  .parsed .p.bad{border-color:var(--err)}
+  .parsed .p b{color:var(--rgold)}
+  .parsed .p .e{color:var(--err);margin-top:4px}
+  .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:12px}
+  .ph{position:relative;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--card-2)}
+  .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+  .ph .c{font-size:12px;padding:6px 8px;line-height:1.3}
+  .ph .c b{color:var(--rgold)}
+  .ph button{position:absolute;top:6px;right:6px;padding:5px 8px;font-size:12px;background:rgba(20,10,8,.7);border-color:transparent}
+  #preview{max-width:180px;border-radius:8px;margin-top:10px;display:block}
+  .busy{position:fixed;inset:0;background:rgba(20,10,8,.35);display:flex;align-items:center;justify-content:center;z-index:50}
+  .busy span{background:var(--card);border:1.5px solid var(--rgold);border-radius:10px;padding:14px 18px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Coffee Countdown · админка</h1>
+  <p class="sub">Изменения публикуются на сайт через GitHub — обычно появляются через 1–2 минуты.</p>
+
+  <!-- First run on this device -->
+  <section id="setup" class="card hidden">
+    <h2>Подключение (один раз на этом устройстве)</h2>
+    <label for="s-owner">GitHub-аккаунт</label><input id="s-owner" type="text" autocapitalize="off" placeholder="например, sklyarova">
+    <label for="s-repo">Репозиторий</label><input id="s-repo" type="text" autocapitalize="off" placeholder="coffee-countdown">
+    <label for="s-branch">Ветка</label><input id="s-branch" type="text" autocapitalize="off" value="main">
+    <label for="s-token">GitHub-токен (fine-grained, доступ только к этому репозиторию)</label><input id="s-token" type="password" autocomplete="off">
+    <label for="s-pw">Придумай пароль для админки</label><input id="s-pw" type="password" autocomplete="new-password">
+    <label for="s-pw2">Повтори пароль</label><input id="s-pw2" type="password" autocomplete="new-password">
+    <div class="row"><button id="s-save">Подключить</button></div>
+    <p class="msg" id="s-msg"></p>
+  </section>
+
+  <!-- Password -->
+  <section id="login" class="card hidden">
+    <h2>Вход</h2>
+    <label for="l-pw">Пароль</label><input id="l-pw" type="password" autocomplete="current-password">
+    <div class="row"><button id="l-go">Войти</button><button class="quiet" id="l-reset">Подключить заново</button></div>
+    <p class="msg" id="l-msg"></p>
+  </section>
+
+  <!-- Main -->
+  <section id="main" class="hidden">
+    <div class="tabs">
+      <button data-tab="cards" class="on">Карточки</button>
+      <button data-tab="photos">Фото</button>
+      <button data-tab="settings">Настройки</button>
+    </div>
+
+    <div id="tab-cards">
+      <div class="card">
+        <h2>Вставить текст от Claude</h2>
+        <textarea id="paste" placeholder="Day: 1&#10;Acidity: 8.5&#10;Sweetness: 9&#10;..."></textarea>
+        <details><summary>Формат текста</summary>
+<pre class="fmt">Day: 1
+Flavor notes: peach, honey, black tea   ← необязательно, если ноты свои
+Acidity: 8.5
+Sweetness: 9
+Balance: 8
+Flavor: 9
+Recipe: yes        ← no = рецепт не подошёл, +4
+Brewed as: Origami
+Impression: свободный текст, можно в несколько строк</pre>
+          <p class="sub" style="margin:8px 0 0">Можно вставить сразу несколько дней подряд. Flavor notes и Impression необязательны; «Flavor notes: onyx» вернёт ноты Onyx. Чего нет в тексте — не меняется.</p>
+        </details>
+        <div class="row"><button class="ghost" id="parse">Разобрать</button><button id="apply" class="hidden">Опубликовать</button></div>
+        <div class="parsed" id="parsed"></div>
+        <p class="msg" id="paste-msg"></p>
+      </div>
+
+      <div class="card hidden" id="editor">
+        <h2 id="ed-title">Карточка</h2>
+        <label for="ed-mynotes">Flavor notes (через запятую)</label>
+        <input id="ed-mynotes" type="text" placeholder="оставь пустым — будут ноты Onyx">
+        <p class="hint" id="ed-onyx"></p>
+        <div class="scores">
+          <div><label for="ed-acidity">Acidity</label><input id="ed-acidity" type="number" inputmode="decimal" min="0" max="10" step="0.5"></div>
+          <div><label for="ed-sweetness">Sweetness</label><input id="ed-sweetness" type="number" inputmode="decimal" min="0" max="10" step="0.5"></div>
+          <div><label for="ed-balance">Balance</label><input id="ed-balance" type="number" inputmode="decimal" min="0" max="10" step="0.5"></div>
+          <div><label for="ed-flavor">Flavor</label><input id="ed-flavor" type="number" inputmode="decimal" min="0" max="10" step="0.5"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="ed-fit" checked> Рецепт подошёл (если снять галочку — +4 к сумме)</label>
+        <div class="total" id="ed-total">— <small>/ 40</small></div>
+        <label for="ed-method">Brewed as</label>
+        <input id="ed-method" type="text" list="methods" placeholder="Origami">
+        <datalist id="methods"><option>Origami</option><option>V60</option><option>AeroPress</option><option>Kalita Wave</option><option>Chemex</option><option>Espresso</option></datalist>
+        <label for="ed-impression">Overall impression (необязательно)</label>
+        <textarea id="ed-impression"></textarea>
+        <details><summary>Данные лота из буклета</summary>
+          <label for="ed-name">Название</label><input id="ed-name" type="text">
+          <label for="ed-notes">Flavor notes от Onyx (через запятую)</label><input id="ed-notes" type="text">
+          <label for="ed-variety">Variety</label><input id="ed-variety" type="text">
+          <label for="ed-process">Process</label><input id="ed-process" type="text">
+          <label for="ed-region">Region</label><input id="ed-region" type="text">
+        </details>
+        <div class="row">
+          <button id="ed-save">Сохранить и опубликовать</button>
+          <button class="quiet" id="ed-close">Закрыть</button>
+          <button class="ghost" id="ed-clear">Убрать оценку</button>
+        </div>
+        <p class="msg" id="ed-msg"></p>
+      </div>
+
+      <div class="card">
+        <h2>Все дни</h2>
+        <div class="days" id="days"></div>
+      </div>
+    </div>
+
+    <div id="tab-photos" class="hidden">
+      <div class="card">
+        <h2>Добавить фото</h2>
+        <label for="p-file">Фото (лучше вертикальное)</label><input id="p-file" type="file" accept="image/*">
+        <img id="preview" class="hidden" alt="">
+        <label for="p-day">День</label><select id="p-day"></select>
+        <label for="p-cap">Подпись (коротко, по-английски)</label><input id="p-cap" type="text" maxlength="90">
+        <div class="row"><button id="p-up">Загрузить и опубликовать</button></div>
+        <p class="msg" id="p-msg"></p>
+      </div>
+      <div class="card">
+        <h2>Фото на сайте</h2>
+        <p class="sub" style="margin:0">Фото видно на сайте только когда наступил его день.</p>
+        <div class="photos" id="photos"></div>
+      </div>
+    </div>
+
+    <div id="tab-settings" class="hidden">
+      <div class="card">
+        <h2>Настройки</h2>
+        <p id="repo-info" class="sub"></p>
+        <div class="row">
+          <button class="ghost" id="logout">Выйти</button>
+          <button class="quiet" id="forget">Забыть это устройство</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="busy hidden" id="busy"><span id="busy-t">Публикую…</span></div>
+
+<script>
+(function(){
+  var KEY = 'ccAdmin.v1';
+  var cfg = null, token = null;
+  var lots = [], media = [];
+  var editingDay = null;
+  var localPreviews = {}; // file path -> object URL for photos not yet deployed
+
+  function $(id){ return document.getElementById(id); }
+  function show(id, on){ $(id).classList.toggle('hidden', !on); }
+  function msg(id, text, kind){ var el=$(id); el.textContent=text||''; el.className='msg'+(kind?' '+kind:''); }
+  function busy(on, text){ $('busy-t').textContent = text || 'Публикую…'; show('busy', on); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function dateFor(day){ return new Date(2026,11,day); }
+  function fmt(day){ return dateFor(day).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}); }
+  function today0(){ var t=new Date(); t.setHours(0,0,0,0); return t; }
+
+  // ---------- storage + crypto (token is kept encrypted with the password) ----------
+  var te = new TextEncoder(), td = new TextDecoder();
+  function b64(bytes){ var s=''; for (var i=0;i<bytes.length;i+=0x8000) s+=String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000)); return btoa(s); }
+  function unb64(str){ var bin=atob(str.replace(/\s/g,'')), out=new Uint8Array(bin.length); for (var i=0;i<bin.length;i++) out[i]=bin.charCodeAt(i); return out; }
+  function deriveKey(pw, salt){
+    return crypto.subtle.importKey('raw', te.encode(pw), 'PBKDF2', false, ['deriveKey']).then(function(base){
+      return crypto.subtle.deriveKey({name:'PBKDF2', salt:salt, iterations:200000, hash:'SHA-256'}, base,
+        {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+    });
+  }
+  function loadCfg(){ try { return JSON.parse(localStorage.getItem(KEY)||'null'); } catch(e){ return null; } }
+  function saveCfg(c){ try { localStorage.setItem(KEY, JSON.stringify(c)); return true; } catch(e){ return false; } }
+
+  // ---------- GitHub API ----------
+  function api(path, opts){
+    opts = opts || {};
+    var url = 'https://api.github.com/repos/'+encodeURIComponent(cfg.owner)+'/'+encodeURIComponent(cfg.repo)+path;
+    return fetch(url, {
+      method: opts.method || 'GET',
+      headers: { 'Authorization':'Bearer '+token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28' },
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      cache: 'no-store'
+    }).then(function(r){
+      if (r.status === 404 && opts.allow404) return null;
+      if (!r.ok) return r.text().then(function(t){
+        var e = new Error('GitHub '+r.status+': '+t.slice(0,160)); e.status=r.status; throw e;
+      });
+      return r.status === 204 ? {} : r.json();
+    });
+  }
+  function getFile(path){
+    return api('/contents/'+path+'?ref='+encodeURIComponent(cfg.branch), {allow404:true}).then(function(j){
+      if (!j) return null;
+      return { sha:j.sha, text: td.decode(unb64(j.content||'')) };
+    });
+  }
+  function putFile(path, contentB64, sha, message){
+    var body = { message:message, content:contentB64, branch:cfg.branch };
+    if (sha) body.sha = sha;
+    return api('/contents/'+path, {method:'PUT', body:body});
+  }
+  function deleteFile(path, sha, message){
+    return api('/contents/'+path, {method:'DELETE', body:{message:message, sha:sha, branch:cfg.branch}});
+  }
+
+  // data/*.js files are "header comments + window.X = <json>;"
+  function parseDataJs(text, name){
+    var m = new RegExp('window\\.'+name+'\\s*=\\s*([\\s\\S]*?);?\\s*$').exec(text);
+    if (!m) throw new Error('Не получилось прочитать data-файл ('+name+')');
+    return JSON.parse(m[1]);
+  }
+  var LOTS_HDR = "// Kseniia's Coffee Countdown — lot data. Edited by admin.html; can also be edited by hand.\n"+
+    "// A lot stays CLOSED on the site until its date has arrived AND \"scores\" is filled in.\n"+
+    "// Note: everything in this file is public in the page source, even for closed lots.\n";
+  var MEDIA_HDR = "// Photos for the \"Behind the cups\" strip. Edited by admin.html.\n";
+
+  // Read latest -> change -> write, so two devices never overwrite each other's edits.
+  function updateData(file, name, hdr, mutate, message){
+    return getFile(file).then(function(f){
+      var data = f ? parseDataJs(f.text, name) : [];
+      mutate(data);
+      var text = hdr + 'window.'+name+' = ' + JSON.stringify(data, null, 2) + ';\n';
+      return putFile(file, b64(te.encode(text)), f && f.sha, message).then(function(){ return data; });
+    });
+  }
+  function saveLots(mutate, message){
+    return updateData('data/lots.js','LOTS',LOTS_HDR,mutate,message).then(function(d){ lots=d; renderDays(); });
+  }
+  function saveMedia(mutate, message){
+    return updateData('data/media.js','MEDIA',MEDIA_HDR,mutate,message).then(function(d){ media=d; renderPhotos(); });
+  }
+  function lotFor(arr, day){ for (var i=0;i<arr.length;i++) if (arr[i] && arr[i].day===day) return arr[i]; return null; }
+  function ensureLot(arr, day){ var l=lotFor(arr,day); if (!l){ l={day:day,name:'',variety:'',process:'',region:'',flavorNotes:'',myNotes:'',scores:null,recipeFit:true,method:'',impression:''}; arr.push(l); arr.sort(function(a,b){return a.day-b.day;}); } return l; }
+  function total(s, fit){ return Math.round((s.acidity+s.sweetness+s.balance+s.flavor+(fit?0:4))*10)/10; }
+
+  // ---------- screens ----------
+  function start(){
+    cfg = loadCfg();
+    if (!cfg){ show('setup', true); return; }
+    show('login', true); setTimeout(function(){ $('l-pw').focus(); }, 50);
+  }
+  $('s-save').addEventListener('click', function(){
+    var owner=$('s-owner').value.trim(), repo=$('s-repo').value.trim(), branch=$('s-branch').value.trim()||'main',
+        tok=$('s-token').value.trim(), pw=$('s-pw').value, pw2=$('s-pw2').value;
+    if (!owner||!repo||!tok) return msg('s-msg','Заполни аккаунт, репозиторий и токен','err');
+    if (pw.length<6) return msg('s-msg','Пароль — минимум 6 символов','err');
+    if (pw!==pw2) return msg('s-msg','Пароли не совпадают','err');
+    cfg = {owner:owner, repo:repo, branch:branch}; token = tok;
+    busy(true,'Проверяю доступ…');
+    api('').then(function(r){
+      if (!r.permissions || !r.permissions.push) throw new Error('У токена нет права записи в репозиторий');
+      var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+      return deriveKey(pw, salt).then(function(k){ return crypto.subtle.encrypt({name:'AES-GCM', iv:iv}, k, te.encode(tok)); })
+        .then(function(ct){
+          cfg.salt=b64(salt); cfg.iv=b64(iv); cfg.ct=b64(new Uint8Array(ct));
+          if (!saveCfg(cfg)) throw new Error('Браузер не даёт сохранить настройки (приватный режим?)');
+        });
+    }).then(function(){ busy(false); show('setup', false); enterMain(); })
+      .catch(function(e){ busy(false); cfg=null; token=null; msg('s-msg', e.message, 'err'); });
+  });
+  function login(){
+    var pw=$('l-pw').value;
+    deriveKey(pw, unb64(cfg.salt)).then(function(k){
+      return crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(cfg.iv)}, k, unb64(cfg.ct));
+    }).then(function(pt){ token = td.decode(pt); $('l-pw').value=''; show('login', false); enterMain(); })
+      .catch(function(){ msg('l-msg','Неверный пароль','err'); });
+  }
+  $('l-go').addEventListener('click', login);
+  $('l-pw').addEventListener('keydown', function(e){ if (e.key==='Enter') login(); });
+  $('l-reset').addEventListener('click', function(){
+    if (!confirm('Удалить сохранённое подключение на этом устройстве и ввести токен заново?')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    show('login', false); show('setup', true);
+  });
+
+  function enterMain(){
+    show('main', true);
+    $('repo-info').textContent = 'Репозиторий: '+cfg.owner+'/'+cfg.repo+' · ветка '+cfg.branch;
+    busy(true,'Загружаю данные…');
+    Promise.all([getFile('data/lots.js'), getFile('data/media.js')]).then(function(r){
+      lots = r[0] ? parseDataJs(r[0].text,'LOTS') : [];
+      media = r[1] ? parseDataJs(r[1].text,'MEDIA') : [];
+      busy(false); renderDays(); renderPhotos(); fillDaySelect();
+    }).catch(function(e){ busy(false); alert('Не удалось загрузить данные: '+e.message); });
+  }
+
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tabs button').forEach(function(o){ o.classList.toggle('on', o===b); });
+      ['cards','photos','settings'].forEach(function(t){ show('tab-'+t, t===b.dataset.tab); });
+    });
+  });
+  $('logout').addEventListener('click', function(){ token=null; location.reload(); });
+  $('forget').addEventListener('click', function(){
+    if (!confirm('Удалить токен и пароль с этого устройства?')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){} location.reload();
+  });
+
+  // ---------- days list + editor ----------
+  function renderDays(){
+    var t = today0(), html='';
+    for (var d=1; d<=24; d++){
+      var l = lotFor(lots,d), dt=dateFor(d), chip;
+      if (l && l.scores) chip='<span class="chip scored">'+total(l.scores,l.recipeFit)+' / 40</span>';
+      else if (+dt===+t) chip='<span class="chip today">сегодня</span>';
+      else chip='<span class="chip">'+(dt>t?'закрыт':'ждёт оценки')+'</span>';
+      html += '<div class="day" data-day="'+d+'"><span class="n">Day '+d+'</span>'+
+        '<span class="nm">'+esc(l&&l.name||'—')+'</span><span class="sub" style="margin:0">'+fmt(d)+'</span>'+chip+'</div>';
+    }
+    $('days').innerHTML = html;
+    $('days').querySelectorAll('.day').forEach(function(el){
+      el.addEventListener('click', function(){ openEditor(+el.dataset.day); });
+    });
+  }
+  var SC = ['acidity','sweetness','balance','flavor'];
+  function openEditor(day){
+    editingDay = day;
+    var l = lotFor(lots,day) || {};
+    $('ed-title').textContent = 'Day '+day+' · '+fmt(day)+(l.name?' · '+l.name:'');
+    SC.forEach(function(k){ $('ed-'+k).value = l.scores ? l.scores[k] : ''; });
+    $('ed-fit').checked = l.recipeFit !== false;
+    $('ed-mynotes').value = l.myNotes||'';
+    $('ed-onyx').innerHTML = l.flavorNotes ? 'У Onyx: '+esc(l.flavorNotes)+' <button type="button" class="quiet" id="ed-onyx-use">Подставить, чтобы поправить</button>' : '';
+    if ($('ed-onyx-use')) $('ed-onyx-use').addEventListener('click', function(){ $('ed-mynotes').value=l.flavorNotes; $('ed-mynotes').focus(); });
+    $('ed-method').value = l.method||''; $('ed-impression').value = l.impression||'';
+    $('ed-name').value=l.name||''; $('ed-notes').value=l.flavorNotes||''; $('ed-variety').value=l.variety||'';
+    $('ed-process').value=l.process||''; $('ed-region').value=l.region||'';
+    msg('ed-msg',''); updateTotal(); show('editor', true);
+    $('editor').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function readScores(){
+    var s={}, ok=true;
+    SC.forEach(function(k){
+      var v = parseFloat(String($('ed-'+k).value).replace(',','.'));
+      if (isNaN(v) || v<0 || v>10) ok=false; s[k]=v;
+    });
+    return ok ? s : null;
+  }
+  function updateTotal(){
+    var s=readScores();
+    $('ed-total').innerHTML = (s ? total(s, $('ed-fit').checked) : '—')+' <small>/ 40</small>';
+  }
+  SC.concat(['fit']).forEach(function(k){ $('ed-'+k).addEventListener('input', updateTotal); });
+  $('ed-close').addEventListener('click', function(){ show('editor', false); editingDay=null; });
+  $('ed-save').addEventListener('click', function(){
+    var s = readScores(), day = editingDay;
+    if (!s) return msg('ed-msg','Все четыре оценки — числа от 0 до 10','err');
+    var fields = { myNotes:$('ed-mynotes').value.trim(), scores:s, recipeFit:$('ed-fit').checked, method:$('ed-method').value.trim(),
+      impression:$('ed-impression').value.trim(), name:$('ed-name').value.trim(), flavorNotes:$('ed-notes').value.trim(),
+      variety:$('ed-variety').value.trim(), process:$('ed-process').value.trim(), region:$('ed-region').value.trim() };
+    busy(true);
+    saveLots(function(arr){ var l=ensureLot(arr,day); for (var k in fields) l[k]=fields[k]; }, 'Day '+day+': scores')
+      .then(function(){ busy(false); msg('ed-msg','Опубликовано ✓ Сайт обновится через минуту-две.','ok'); })
+      .catch(function(e){ busy(false); msg('ed-msg',e.message,'err'); });
+  });
+  $('ed-clear').addEventListener('click', function(){
+    var day = editingDay;
+    if (!confirm('Убрать оценку Day '+day+'? Лот снова станет закрытым на сайте.')) return;
+    busy(true);
+    saveLots(function(arr){ var l=ensureLot(arr,day); l.scores=null; }, 'Day '+day+': closed')
+      .then(function(){ busy(false); openEditor(day); msg('ed-msg','Лот снова закрыт ✓','ok'); })
+      .catch(function(e){ busy(false); msg('ed-msg',e.message,'err'); });
+  });
+
+  // ---------- paste-text import ----------
+  var KEYS = [
+    [/^(acidity|кислотность)$/, 'acidity'], [/^(sweetness|сладость)$/, 'sweetness'],
+    [/^(balance|баланс)$/, 'balance'], [/^(flavou?r|вкус)$/, 'flavor'],
+    [/^(recipe|recipe fit|рецепт)$/, 'recipe'],
+    [/^(brewed as|brewed|method|метод|способ)$/, 'method'],
+    [/^(impression|overall impression|впечатление|общее впечатление)$/, 'impression'],
+    [/^(flavou?r notes|notes|tasting notes|ноты|вкусовые ноты)$/, 'notes']
+  ];
+  function parseText(text){
+    var blocks=[], cur=null, last=null;
+    text.replace(/\r/g,'').split('\n').forEach(function(line){
+      var dm = /^\s*[#*]*\s*(day|день)\s*[:#№]?\s*(\d{1,2})\b/i.exec(line);
+      if (dm){ cur={day:+dm[2], f:{}, errors:[]}; blocks.push(cur); last=null; return; }
+      if (!cur) return;
+      var m = /^\s*[-*]?\s*([^:]{2,30}):\s*(.*)$/.exec(line);
+      var key = null;
+      if (m){ var k=m[1].trim().toLowerCase(); KEYS.forEach(function(p){ if (p[0].test(k)) key=p[1]; }); }
+      if (key){ cur.f[key]=m[2].trim(); last=key; }
+      else if (last==='impression' && line.trim()){ cur.f.impression += (cur.f.impression?'\n':'')+line.trim(); }
+    });
+    blocks.forEach(function(b){
+      if (b.day<1||b.day>24) b.errors.push('день должен быть от 1 до 24');
+      var s={}, have=0;
+      SC.forEach(function(k){
+        if (b.f[k]==null) return;
+        var v=parseFloat(b.f[k].replace(',','.'));
+        if (isNaN(v)||v<0||v>10) b.errors.push(k+': нужно число от 0 до 10'); else { s[k]=v; have++; }
+      });
+      if (have && have<4) b.errors.push('нужны все четыре оценки');
+      b.scores = have===4 ? s : null;
+      if (b.f.recipe!=null){
+        var r=b.f.recipe.toLowerCase();
+        if (/^(yes|y|да|ok|ок|✓|✔|fit|подошёл|подошел|true)/.test(r)) b.recipeFit=true;
+        else if (/^(no|n|нет|✗|✕|x|\+4|не подошёл|не подошел|false)/.test(r)) b.recipeFit=false;
+        else b.errors.push('Recipe: напиши yes или no');
+      }
+    });
+    return blocks;
+  }
+  var pending = [];
+  $('parse').addEventListener('click', function(){
+    pending = parseText($('paste').value);
+    if (!pending.length){ $('parsed').innerHTML=''; show('apply',false); return msg('paste-msg','Не нашла ни одной строки «Day: N»','err'); }
+    $('parsed').innerHTML = pending.map(function(b){
+      var l=lotFor(lots,b.day)||{}, fit = b.recipeFit!=null ? b.recipeFit : (l.recipeFit!==false);
+      var parts=[];
+      if (b.scores) parts.push('A '+b.scores.acidity+' · S '+b.scores.sweetness+' · B '+b.scores.balance+' · F '+b.scores.flavor+
+        ' · рецепт '+(fit?'✓':'✗ +4')+' → <b>'+total(b.scores,fit)+' / 40</b>');
+      if (b.f.notes!=null) parts.push('Flavor notes: '+(/^(-|—|onyx)$/i.test(b.f.notes) ? 'как у Onyx' : esc(b.f.notes)));
+      if (b.f.method!=null) parts.push('Brewed as: '+esc(b.f.method));
+      if (b.f.impression!=null) parts.push('Impression: '+esc(b.f.impression.slice(0,120))+(b.f.impression.length>120?'…':''));
+      return '<div class="p'+(b.errors.length?' bad':'')+'"><b>Day '+b.day+'</b> · '+esc(l.name||'')+'<br>'+(parts.join('<br>')||'нет данных')+
+        (b.errors.length?'<div class="e">'+esc(b.errors.join('; '))+'</div>':'')+'</div>';
+    }).join('');
+    var bad = pending.some(function(b){ return b.errors.length; });
+    show('apply', !bad);
+    msg('paste-msg', bad ? 'Исправь ошибки в тексте и нажми «Разобрать» ещё раз' : 'Проверь и нажми «Опубликовать»', bad?'err':'');
+  });
+  $('apply').addEventListener('click', function(){
+    var todo = pending.slice(); if (!todo.length) return;
+    busy(true);
+    saveLots(function(arr){
+      todo.forEach(function(b){
+        var l=ensureLot(arr,b.day);
+        if (b.scores) l.scores=b.scores;
+        if (b.recipeFit!=null) l.recipeFit=b.recipeFit;
+        if (b.f.notes!=null) l.myNotes = /^(-|—|onyx)$/i.test(b.f.notes) ? '' : b.f.notes;
+        if (b.f.method!=null) l.method=b.f.method;
+        if (b.f.impression!=null) l.impression=b.f.impression;
+      });
+    }, 'Scores: day '+todo.map(function(b){return b.day;}).join(', '))
+    .then(function(){ busy(false); $('paste').value=''; $('parsed').innerHTML=''; show('apply',false); pending=[];
+      msg('paste-msg','Опубликовано ✓ Сайт обновится через минуту-две.','ok'); })
+    .catch(function(e){ busy(false); msg('paste-msg',e.message,'err'); });
+  });
+
+  // ---------- photos ----------
+  function fillDaySelect(){
+    var t=today0(), cur=1, html='';
+    for (var d=1; d<=24; d++){ if (dateFor(d)<=t) cur=d; html+='<option value="'+d+'">Day '+d+' · '+fmt(d)+'</option>'; }
+    $('p-day').innerHTML=html; $('p-day').value=String(cur);
+  }
+  var resized = null; // base64 jpeg
+  function resizeImage(file){
+    return new Promise(function(res, rej){
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function(){
+        var MAX=1350, w=img.naturalWidth, h=img.naturalHeight, k=Math.min(1, MAX/Math.max(w,h));
+        var c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        URL.revokeObjectURL(url);
+        res(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('Не получилось открыть фото')); };
+      img.src = url;
+    });
+  }
+  $('p-file').addEventListener('change', function(){
+    var f=this.files[0]; resized=null; show('preview',false); msg('p-msg','');
+    if (!f) return;
+    resizeImage(f).then(function(dataUrl){
+      resized=dataUrl; $('preview').src=dataUrl; show('preview',true);
+      msg('p-msg','Размер после сжатия: '+Math.round(dataUrl.length*0.75/1024)+' KB');
+    }).catch(function(e){ msg('p-msg',e.message,'err'); });
+  });
+  $('p-up').addEventListener('click', function(){
+    if (!resized) return msg('p-msg','Сначала выбери фото','err');
+    var day=+$('p-day').value, cap=$('p-cap').value.trim();
+    var path='photos/day'+(day<10?'0':'')+day+'-'+Date.now()+'.jpg', data=resized;
+    busy(true,'Загружаю фото…');
+    putFile(path, data.split(',')[1], null, 'Photo for day '+day)
+      .then(function(){ localPreviews[path]=data; return saveMedia(function(arr){ arr.push({day:day, caption:cap, file:path}); }, 'Photo list: day '+day); })
+      .then(function(){ busy(false); $('p-file').value=''; $('p-cap').value=''; resized=null; show('preview',false);
+        msg('p-msg','Фото опубликовано ✓','ok'); })
+      .catch(function(e){ busy(false); msg('p-msg',e.message,'err'); });
+  });
+  function renderPhotos(){
+    var list = media.slice().sort(function(a,b){ return b.day-a.day; });
+    if (!list.length){ $('photos').innerHTML='<p class="sub" style="margin:0">Пока нет фото.</p>'; return; }
+    $('photos').innerHTML = list.map(function(m){
+      var src = localPreviews[m.file] || m.file;
+      return '<div class="ph"><img src="'+esc(src)+'" alt="" loading="lazy"><button data-file="'+esc(m.file)+'">Удалить</button>'+
+        '<div class="c"><b>Day '+m.day+'</b> '+esc(m.caption||'')+'</div></div>';
+    }).join('');
+    $('photos').querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var file=b.dataset.file;
+        if (!confirm('Удалить это фото с сайта?')) return;
+        busy(true,'Удаляю…');
+        saveMedia(function(arr){ for (var i=arr.length-1;i>=0;i--) if (arr[i].file===file) arr.splice(i,1); }, 'Remove photo')
+          .then(function(){ return getFile(file); })
+          .then(function(f){ return f ? deleteFile(file, f.sha, 'Delete '+file) : null; })
+          .then(function(){ busy(false); })
+          .catch(function(e){ busy(false); alert(e.message); });
+      });
+    });
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>

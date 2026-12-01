@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kseniia's Coffee Countdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: a header with title + live top-5 rail side by side on wide
+     screens, a 24-door grid below that unlocks lot by lot through
+     December, a scoring key, and a footer. Each day holds one coffee
+     lot: while its status is closed we show nothing about it; once
+     Kseniia enters the lot card it opens, both visually (grid tile)
+     and in the rankings. */
+  :root{
+    --bg:#f7ecd9; --card:#fffaf0; --card-2:#f1e1c3; --fg:#2b1810; --muted:#8a6f58;
+    --accent:#7a1f3d; --rgold:#a8692f; --rgold-soft:#cf9a56; --border:#e3d2b4;
+    --shadow:0 2px 10px rgba(44,24,16,.08); --overlay:rgba(28,19,15,.55);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#1c130f; --card:#2a1d17; --card-2:#33241a; --fg:#f4e9da; --muted:#b89d85;
+      --accent:#e2688f; --rgold:#d89a56; --rgold-soft:#9c6a36; --border:#47352a;
+      --shadow:0 2px 10px rgba(0,0,0,.4); --overlay:rgba(10,6,4,.7); color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1c130f; --card:#2a1d17; --card-2:#33241a; --fg:#f4e9da; --muted:#b89d85;
+    --accent:#e2688f; --rgold:#d89a56; --rgold-soft:#9c6a36; --border:#47352a;
+    --shadow:0 2px 10px rgba(0,0,0,.4); --overlay:rgba(10,6,4,.7); color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    background:var(--bg); color:var(--fg); font-family:'Inter',system-ui,sans-serif;
+    margin:0; padding-block:30px 60px;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+  }
+  .wrap{max-width:980px;margin:0 auto}
+  h1,h2{font-family:'Fraunces',Georgia,serif;text-wrap:balance;margin:0}
+  a{color:var(--accent)}
+  .eyebrow{font:600 11.5px/1.4 'Inter';letter-spacing:.12em;text-transform:uppercase;color:var(--rgold);margin:0 0 8px}
+
+  .gilt{ border:1.5px solid var(--rgold); border-radius:10px; position:relative;
+    box-shadow: inset 0 0 0 3px var(--card), inset 0 0 0 4px var(--rgold-soft); }
+  .gilt::before,.gilt::after,.gilt .cA,.gilt .cB{
+    content:"";position:absolute;width:5px;height:5px;background:var(--rgold);transform:rotate(45deg); }
+  .gilt::before{top:-3.5px;left:-3.5px} .gilt::after{top:-3.5px;right:-3.5px}
+  .gilt .cA{bottom:-3.5px;left:-3.5px} .gilt .cB{bottom:-3.5px;right:-3.5px}
+
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:22px;margin-bottom:30px}
+  @media (min-width:760px){ .hero-grid{grid-template-columns:1.5fr 1fr; align-items:start} }
+  header h1{font-size:clamp(26px,5vw,38px);font-weight:600}
+  header .sub{color:var(--muted);font-size:14.5px;line-height:1.6;max-width:46ch;margin:10px 0 0}
+  header .sub a{font-weight:600;text-decoration:none}
+  header .sub a:hover{text-decoration:underline}
+  .progress{display:flex;align-items:center;gap:10px;margin-top:16px;font:600 12.5px/1 'Inter';color:var(--muted)}
+  .progress .bar{width:110px;height:5px;border-radius:99px;background:var(--card-2);overflow:hidden}
+  .progress .fill{height:100%;background:var(--accent);border-radius:99px}
+
+  .board{background:var(--card);padding:16px 16px 14px;position:relative}
+  .board h2{font-size:16px;font-weight:600;margin-bottom:2px}
+  .board .cnt{font-size:11.5px;color:var(--muted);margin-bottom:10px;display:block}
+  .rank-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--border)}
+  .rank-row:first-of-type{border-top:none}
+  .rank-row .r{font:700 13px/1 'Fraunces',serif;color:var(--rgold);width:18px;flex:none}
+  .rank-row .nm{flex:1;min-width:0;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rank-row .tt{font:700 16px/1 'Fraunces',serif;color:var(--accent);flex:none;font-variant-numeric:tabular-nums}
+  .board .empty{font-size:13px;color:var(--muted);line-height:1.5;padding:4px 0}
+
+  section{margin-top:34px}
+  .panel-title{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+  .panel-title h2{font-size:19px;font-weight:600}
+  .panel-title .cnt{color:var(--muted);font-size:12.5px}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+  .tile{background:var(--card);padding:10px;cursor:default;display:flex;flex-direction:column;gap:6px;min-height:104px}
+  .tile .num{font:600 10.5px/1 'Inter';color:var(--muted);letter-spacing:.03em;text-transform:uppercase;display:flex;justify-content:space-between}
+  .tile .num svg{width:12px;height:12px}
+
+  .tile.locked{align-items:center;justify-content:center;text-align:center;background:var(--card-2);opacity:.7;box-shadow:none;border-style:dashed}
+  .tile.locked .big{font:600 24px/1 'Fraunces',serif;color:var(--muted)}
+  .tile.locked .when{font-size:10px;color:var(--muted);margin-top:3px}
+
+  .tile.brewing{align-items:center;justify-content:center;text-align:center}
+  .tile.brewing .cup{width:22px;height:22px;color:var(--rgold)}
+  .tile.brewing .when{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.4}
+
+  .tile.filled{cursor:pointer;transition:transform .15s ease}
+  .tile.filled:hover{transform:translateY(-2px)}
+  .tile.filled .bean{font:600 13.5px/1.3 'Fraunces',serif;color:var(--fg);margin-top:1px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tile.filled .mini{display:flex;flex-direction:column;gap:3px;margin-top:2px}
+  .tile.filled .mini i{display:block;height:2px;border-radius:2px;background:var(--card-2);position:relative;overflow:hidden}
+  .tile.filled .mini i b{position:absolute;inset:0;width:var(--w);background:var(--rgold-soft);border-radius:2px}
+  .tile.filled .total{margin-top:auto;display:flex;align-items:baseline;gap:4px}
+  .tile.filled .total .t{font:700 20px/1 'Fraunces',serif;color:var(--accent);font-variant-numeric:tabular-nums}
+  .tile.filled .total .of{font-size:10.5px;color:var(--muted)}
+
+
+
+  .strip-wrap{position:relative}
+  #strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;
+    padding:4px 2px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--rgold-soft) transparent}
+  .media{flex:none;width:min(54vw,210px);aspect-ratio:4/5;scroll-snap-align:start;position:relative;
+    background:var(--card-2);padding:0;overflow:hidden}
+  .media img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:cover;display:block;border-radius:2px}
+  .media .day{position:absolute;top:12px;left:12px;font:600 10.5px/1 'Inter';letter-spacing:.06em;text-transform:uppercase;
+    color:#fff;background:rgba(20,10,8,.55);padding:5px 7px;border-radius:99px;z-index:2}
+  .media .cap{position:absolute;left:4px;right:4px;bottom:4px;padding:30px 12px 11px;font:500 12px/1.35 'Inter';color:#fff;
+    background:linear-gradient(to top,rgba(20,10,8,.8),rgba(20,10,8,0));z-index:2;border-radius:0 0 2px 2px}
+  .strip-nav{display:none}
+  @media (min-width:760px) and (hover:hover){
+    .strip-nav{display:flex;position:absolute;top:calc(50% - 26px);width:38px;height:38px;border-radius:50%;z-index:4;
+      align-items:center;justify-content:center;background:var(--card);border:1.5px solid var(--rgold);color:var(--rgold);
+      font:600 20px/1 'Inter';cursor:pointer;box-shadow:var(--shadow)}
+    .strip-nav.prev{left:-14px} .strip-nav.next{right:-14px}
+  }
+
+  #overlay{
+    position:fixed;inset:0;background:var(--overlay);display:none;align-items:center;justify-content:center;
+    padding:20px max(20px,env(safe-area-inset-right,0px)) 20px max(20px,env(safe-area-inset-left,0px));
+    z-index:50;
+  }
+  #overlay.open{display:flex}
+  #overlay .expanded{ background:var(--card);max-width:380px;width:100%;max-height:88vh;overflow-y:auto;
+    padding:24px 22px 22px;position:relative; }
+  #overlay .close{ position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:99px;border:none;
+    background:var(--card-2);color:var(--muted);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center; }
+  .ex-eyebrow{font:600 11px/1 'Inter';letter-spacing:.1em;text-transform:uppercase;color:var(--rgold);margin:0 0 4px}
+  .ex-name{font:600 22px/1.25 'Fraunces',serif;margin:0 0 18px;padding-right:28px}
+  .ex-meta{font-size:12.5px;color:var(--muted);margin:0 0 16px;line-height:1.5}
+  .ex-name{margin-bottom:12px !important}
+  .ex-notes{display:flex;flex-wrap:wrap;align-items:center;row-gap:4px;margin:0 0 20px;
+    font:500 11.5px/1.4 'Inter',system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--fg)}
+  .ex-notes .sep{color:var(--rgold);margin:0 9px;font-weight:400}
+  .ex-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .ex-row .label{width:66px;flex:none;font:600 12px/1 'Inter';color:var(--muted)}
+  .ex-track{position:relative;flex:1;height:3px;background:var(--card-2);border-radius:2px}
+  .ex-fill{position:absolute;left:0;top:0;height:100%;background:var(--rgold);border-radius:2px}
+  .ex-ball{position:absolute;top:50%;width:13px;height:13px;transform:translate(-50%,-62%)}
+  .ex-recipe{display:flex;align-items:center;justify-content:space-between;margin:18px 0 16px;padding-top:14px;border-top:1px solid var(--border)}
+  .ex-recipe .label{font:600 12px/1 'Inter';color:var(--muted);letter-spacing:.02em;text-transform:uppercase}
+  .ex-recipe svg{width:21px;height:21px}
+  .ex-total{display:flex;align-items:baseline;gap:8px;margin:4px 0 18px}
+  .ex-total .tl{font:600 12px/1 'Inter';letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .ex-total .tn{font:700 44px/1 'Fraunces',serif;color:var(--accent);font-variant-numeric:tabular-nums}
+  .ex-total .to{font:500 15px/1 'Inter';color:var(--muted)}
+  .ex-block{border-top:1px solid var(--border);padding-top:14px;margin-top:14px}
+  .ex-block:first-of-type{margin-top:0}
+  .ex-block .bl{font:600 11px/1 'Inter';letter-spacing:.08em;text-transform:uppercase;color:var(--rgold);margin:0 0 6px}
+  .ex-block p{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
+  .ex-block .fact{display:flex;gap:10px;font-size:13px;line-height:1.5;padding:3px 0}
+  .ex-block .fact .k{width:86px;flex:none;color:var(--muted)}
+  .ex-block .fact .v{color:var(--fg)}
+  .ex-brewed{border-top:1px solid var(--border);margin:14px 0 0;padding-top:12px;font-size:13px;font-weight:600;color:var(--fg)}
+  .ex-brewed .k{font:600 11px/1 'Inter';letter-spacing:.08em;text-transform:uppercase;color:var(--rgold);margin-right:6px}
+  .ex-block.impression p:not(.bl){color:var(--fg);font-style:italic}
+
+  .legend{background:var(--card);padding:16px 18px;font-size:13px;color:var(--muted);line-height:1.6}
+  .legend p{margin:0 0 8px} .legend p:last-child{margin-bottom:0} .legend b{color:var(--fg)}
+
+  footer{margin-top:36px;text-align:center}
+  footer .links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+  footer a{text-decoration:none;font-weight:600;font-size:13.5px}
+  footer a:hover{text-decoration:underline}
+  footer .note{font-size:12px;color:var(--muted)}
+
+  @media (max-width:420px){ #grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))} }
+  @media (prefers-reduced-motion:no-preference){ .tile{animation:rise .35s ease backwards} }
+  @keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero-grid">
+    <header>
+      <p class="eyebrow">Onyx Advent Calendar · Dec 1&ndash;24, 2026</p>
+      <h1>Kseniia's Coffee Countdown</h1>
+      <p class="sub">24 coffees, 24 cups, one honest scorecard — mine, cup by cup, through December. Follow along <a href="https://www.instagram.com/sklyarova.xenia" target="_blank" rel="noopener">@sklyarova.xenia</a>.</p>
+      <div class="progress"><span id="progress-label">—</span><div class="bar"><div class="fill" id="progress-fill" style="width:0%"></div></div></div>
+    </header>
+    <div class="board gilt"><span class="cA"></span><span class="cB"></span>
+      <h2>Top 5 so far</h2>
+      <span class="cnt" id="board-cnt"></span>
+      <div id="leaderboard"></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="panel-title"><h2>The calendar</h2><span class="cnt" id="grid-cnt"></span></div>
+    <div id="grid"></div>
+  </section>
+
+  <section id="strip-section">
+    <div class="panel-title"><h2>Behind the cups</h2><span class="cnt" id="strip-cnt"></span></div>
+    <div class="strip-wrap">
+      <button class="strip-nav prev" aria-label="Previous">&lsaquo;</button>
+      <div id="strip"></div>
+      <button class="strip-nav next" aria-label="Next">&rsaquo;</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="legend gilt"><span class="cA"></span><span class="cB"></span>
+      <p><b>How the scoring works.</b> Each cup is rated on four things from the SCA cupping sheet — Acidity, Sweetness, Balance, Flavor — shown here as plain bars, no numbers, so it's about the shape of the cup, not a grade.</p>
+      <p>My own baseline: an <b>8.5</b> on any one of those means "genuinely great for what it is" — a clean, classic profile with nothing to fault. Anything past 8.5 means something extra showed up — an unexpected fruit, more complexity than the profile promised. So <b>8.5 &times; 4 = 34</b> is roughly where "excellent" starts on the total.</p>
+      <p><b>Recipe bonus.</b> If my own brew recipe held a coffee back rather than the bean itself, I add +4 to the total — the bean shouldn't be punished for my choices. The total is still shown out of 40 either way.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="https://www.instagram.com/sklyarova.xenia" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="note">A sklyarova.xenia project · scored cup by cup, no re-dos</p>
+  </footer>
+</div>
+
+<div id="overlay"><div class="expanded gilt" id="expanded-content"><span class="cA"></span><span class="cB"></span></div></div>
+
+<script src="data/lots.js"></script>
+<script src="data/media.js"></script>
+<script>
+(function(){
+  // ---- Preview helper ---------------------------------------------------
+  // Leave DEBUG_TODAY null for the real site. To preview the page as if it
+  // were a later date, either set it here (new Date(2026,11,10)) or open the
+  // page with ?preview=2026-12-10 in the address bar.
+  var DEBUG_TODAY = null;
+  var pv = /[?&]preview=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);
+  if (pv) DEBUG_TODAY = new Date(+pv[1], +pv[2]-1, +pv[3]);
+
+  // ---- Data -------------------------------------------------------------
+  // Lots live in data/lots.js (window.LOTS), photos in data/media.js
+  // (window.MEDIA) — both written by admin.html. A lot's base info
+  // (name, variety, process, region, flavor notes) is pre-filled for all 24
+  // days but stays hidden: the day only opens once its date has arrived
+  // AND Kseniia has entered scores.
+  var LOTS = window.LOTS || [];
+  var DAYS = [];
+  for (var di=0; di<24; di++){
+    var found = null;
+    for (var dj=0; dj<LOTS.length; dj++){ if (LOTS[dj] && LOTS[dj].day === di+1) found = LOTS[dj]; }
+    DAYS.push(found && found.scores ? found : null);
+  }
+  var MEDIA = (window.MEDIA || []).map(function(m){
+    return { day:m.day, caption:m.caption, src: m.src || m.file };
+  });
+
+  var START = new Date(2026,11,1); // Dec 1, 2026
+  var today = DEBUG_TODAY ? new Date(DEBUG_TODAY) : new Date();
+  today.setHours(0,0,0,0);
+
+  function dateFor(i){ var d=new Date(2026,11,1); d.setDate(1+i); return d; }
+  function fmtDate(d){ return d.toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
+  function dateArrived(i){ return today >= dateFor(i); }
+  function isOpen(i){ return dateArrived(i) && !!DAYS[i]; } // the actual "lot is open" check
+  function total(lot){ var s=lot.scores; return Math.round((+s.acidity + +s.sweetness + +s.balance + +s.flavor + (lot.recipeFit?0:4))*10)/10; }
+  function escapeHtml(s){
+    return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  var lockIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  var cupIcon = '<svg class="cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h13a3 3 0 0 1 0 6h-1"/><path d="M4 9v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V9"/><path d="M8 3c-.5 1 .5 1.5 0 3M12 3c-.5 1 .5 1.5 0 3"/></svg>';
+  function ball(leftPct){
+    return '<svg class="ex-ball" style="left:'+leftPct+'%" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="var(--accent)"/><rect x="10.5" y="3" width="3" height="4" rx="1.5" fill="var(--accent)"/><ellipse cx="9" cy="10" rx="2" ry="1.3" fill="#fff" opacity=".35"/></svg>';
+  }
+  var checkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>';
+  var crossIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  // ---- progress -------------------------------------------------------
+  var dayNumber;
+  if (today < START) dayNumber = 0;
+  else dayNumber = Math.max(1, Math.min(24, Math.round((today-START)/86400000)+1));
+  var label = document.getElementById('progress-label'), fill = document.getElementById('progress-fill');
+  if (dayNumber === 0){ label.textContent='Starts Dec 1'; fill.style.width='0%'; }
+  else if (today > dateFor(23)){ label.textContent='All 24 days complete'; fill.style.width='100%'; }
+  else { label.textContent='Day '+dayNumber+' of 24'; fill.style.width=Math.round(dayNumber/24*100)+'%'; }
+
+  // ---- leaderboard (only lots that are ACTUALLY open count) -------------
+  var board = document.getElementById('leaderboard');
+  var openCount = 0;
+  for (var k=0;k<24;k++){ if (isOpen(k)) openCount++; }
+  var ranked = DAYS.map(function(lot,i){ return isOpen(i) ? {lot:lot,day:i+1} : null; })
+                   .filter(Boolean)
+                   .sort(function(a,b){ return total(b.lot)-total(a.lot); })
+                   .slice(0,5);
+  document.getElementById('board-cnt').textContent = openCount ? (openCount+' of 24 scored') : '';
+  if (!ranked.length){
+    board.innerHTML = '<p class="empty">Fills in as the doors open — first cup is today.</p>';
+  } else {
+    board.innerHTML = ranked.map(function(r,i){
+      return '<div class="rank-row"><span class="r">#'+(i+1)+'</span>'+
+        '<span class="nm">'+escapeHtml(r.lot.name)+'</span>'+
+        '<span class="tt">'+total(r.lot)+'</span></div>';
+    }).join('');
+  }
+
+  // ---- grid ---------------------------------------------------------------
+  var grid = document.getElementById('grid');
+  document.getElementById('grid-cnt').textContent = openCount + ' of 24 opened';
+
+  DAYS.forEach(function(lot,i){
+    var d = dateFor(i), arrived = dateArrived(i), open = isOpen(i), el = document.createElement('div');
+    if (!arrived){
+      el.className = 'tile locked gilt';
+      el.innerHTML = '<span class="cA"></span><span class="cB"></span>'+
+        '<div class="num">Day '+(i+1)+' '+lockIcon+'</div>'+
+        '<div class="big">'+(i+1)+'</div><div class="when">Opens '+fmtDate(d)+'</div>';
+    } else if (!open){
+      el.className = 'tile brewing gilt';
+      el.innerHTML = '<span class="cA"></span><span class="cB"></span>'+
+        '<div class="num">Day '+(i+1)+'</div>'+cupIcon+
+        '<div class="when">Brewing — check back once today&#39;s lot is scored</div>';
+    } else {
+      el.className = 'tile filled gilt';
+      el.innerHTML = '<span class="cA"></span><span class="cB"></span>'+
+        '<div class="num">Day '+(i+1)+'</div>'+
+        '<div class="bean">'+escapeHtml(lot.name)+'</div>'+
+        '<div class="mini">'+
+          ['acidity','sweetness','balance','flavor'].map(function(k){
+            return '<i><b style="--w:'+(lot.scores[k]*10)+'%"></b></i>';
+          }).join('')+
+        '</div>'+
+        '<div class="total"><span class="t">'+total(lot)+'</span><span class="of">/ 40</span></div>';
+      el.addEventListener('click', function(){ openExpanded(lot, i); });
+    }
+    grid.appendChild(el);
+  });
+
+  // ---- behind-the-cups strip --------------------------------------------
+  var strip = document.getElementById('strip');
+  var shown = MEDIA.filter(function(m){ return dateArrived(m.day-1); })
+                   .sort(function(a,b){ return b.day-a.day; });
+  if (!shown.length){ document.getElementById('strip-section').style.display='none'; }
+  document.getElementById('strip-cnt').textContent = shown.length ? shown.length+' so far' : '';
+  shown.forEach(function(m){
+    var el = document.createElement('div');
+    el.className = 'media gilt';
+    el.innerHTML = '<span class="cA"></span><span class="cB"></span><span class="day">Day '+m.day+'</span>'+
+      '<img src="'+m.src+'" alt="'+escapeHtml(m.caption||'')+'" loading="lazy">'+
+      (m.caption ? '<div class="cap">'+escapeHtml(m.caption)+'</div>' : '');
+    strip.appendChild(el);
+  });
+  document.querySelectorAll('.strip-nav').forEach(function(b){
+    b.addEventListener('click', function(){
+      var step = (strip.querySelector('.media')||{offsetWidth:250}).offsetWidth + 14;
+      strip.scrollBy({left: b.classList.contains('next') ? step : -step, behavior:'smooth'});
+    });
+  });
+
+  // ---- expanded overlay ---------------------------------------------------
+  var overlay = document.getElementById('overlay');
+  var expandedContent = document.getElementById('expanded-content');
+  function openExpanded(lot, i){
+    var rows = [['Acidity','acidity'],['Sweetness','sweetness'],['Balance','balance'],['Flavor','flavor']]
+      .map(function(r){
+        var v = lot.scores[r[1]]*10;
+        return '<div class="ex-row"><span class="label">'+r[0]+'</span>'+
+          '<div class="ex-track"><div class="ex-fill" style="width:'+v+'%"></div>'+ball(v)+'</div></div>';
+      }).join('');
+    var facts = [['Variety',lot.variety],['Process',lot.process],['Region',lot.region]]
+      .filter(function(f){ return f[1]; })
+      .map(function(f){ return '<div class="fact"><span class="k">'+f[0]+'</span><span class="v">'+escapeHtml(f[1])+'</span></div>'; }).join('');
+    var about = facts ? '<div class="ex-block"><p class="bl">About this lot</p>'+facts+'</div>' : '';
+    var notes = String(lot.myNotes || lot.flavorNotes || '').split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+    var notesHtml = notes.length ?
+      '<div class="ex-notes">'+notes.map(function(n){ return '<span class="note">'+escapeHtml(n)+'</span>'; }).join('<span class="sep" aria-hidden="true">|</span>')+'</div>' : '';
+    expandedContent.innerHTML =
+      '<span class="cA"></span><span class="cB"></span>'+
+      '<button class="close" aria-label="Close">&times;</button>'+
+      '<p class="ex-eyebrow">Coffee &middot; Day '+(i+1)+' &middot; '+fmtDate(dateFor(i))+'</p>'+
+      '<h3 class="ex-name">'+escapeHtml(lot.name)+'</h3>'+
+      notesHtml+
+      rows+
+      '<div class="ex-recipe"><span class="label">Recipe</span>'+(lot.recipeFit?checkIcon:crossIcon)+'</div>'+
+      '<div class="ex-total"><span class="tl">Total score</span><span class="tn">'+total(lot)+'</span><span class="to">/ 40</span></div>'+
+      about+
+      (lot.method ? '<p class="ex-brewed"><span class="k">Brewed as</span> '+escapeHtml(lot.method)+'</p>' : '')+
+      (lot.impression ? '<div class="ex-block impression"><p class="bl">Overall impression</p><p>'+escapeHtml(lot.impression)+'</p></div>' : '');
+    expandedContent.querySelector('.close').addEventListener('click', closeExpanded);
+    overlay.classList.add('open');
+  }
+  function closeExpanded(){ overlay.classList.remove('open'); }
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeExpanded(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeExpanded(); });
+
+})();
+</script>
+</body>
+</html>
