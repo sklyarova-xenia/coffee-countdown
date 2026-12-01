@@ -221,49 +221,25 @@
 
 <div id="overlay"><div class="expanded gilt" id="expanded-content"><span class="cA"></span><span class="cB"></span></div></div>
 
-<script src="data/lots.js"></script>
-<script src="data/media.js"></script>
+<script src="js/core.js?v=1"></script>
 <script>
 (function(){
-  // ---- Preview helper ---------------------------------------------------
-  // Leave DEBUG_TODAY null for the real site. To preview the page as if it
-  // were a later date, either set it here (new Date(2026,11,10)) or open the
-  // page with ?preview=2026-12-10 in the address bar.
-  var DEBUG_TODAY = null;
-  var pv = /[?&]preview=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);
-  if (pv) DEBUG_TODAY = new Date(+pv[1], +pv[2]-1, +pv[3]);
+  // The public site does NOT compute anything about scores. It renders
+  // data/site.js (window.SITE), a snapshot that admin.html rebuilds on every
+  // publish: only published days, totals and Top-5 already calculated.
+  // The only thing decided here is time: "Day N of 24" and locked → brewing,
+  // both by Central European Time (see js/core.js).
+  // Preview a later date: open the page with ?preview=2026-12-10.
+  var CC = window.CC, esc = CC.escapeHtml;
+  var today = CC.todayKey(location.search);
 
-  // ---- Data -------------------------------------------------------------
-  // Lots live in data/lots.js (window.LOTS), photos in data/media.js
-  // (window.MEDIA) — both written by admin.html. A lot's base info
-  // (name, variety, process, region, flavor notes) is pre-filled for all 24
-  // days but stays hidden: the day only opens once its date has arrived
-  // AND Kseniia has entered scores.
-  var LOTS = window.LOTS || [];
-  var DAYS = [];
-  for (var di=0; di<24; di++){
-    var found = null;
-    for (var dj=0; dj<LOTS.length; dj++){ if (LOTS[dj] && LOTS[dj].day === di+1) found = LOTS[dj]; }
-    DAYS.push(found && found.scores ? found : null);
-  }
-  var MEDIA = (window.MEDIA || []).map(function(m){
-    return { day:m.day, caption:m.caption, src: m.src || m.file };
+  CC.loadData('data/site.js', function(err){
+    var site = window.SITE || { openCount:0, top5:[], days:[], media:[] };
+    if (err && window.console) console.warn(err.message);
+    render(site);
   });
 
-  var START = new Date(2026,11,1); // Dec 1, 2026
-  var today = DEBUG_TODAY ? new Date(DEBUG_TODAY) : new Date();
-  today.setHours(0,0,0,0);
-
-  function dateFor(i){ var d=new Date(2026,11,1); d.setDate(1+i); return d; }
-  function fmtDate(d){ return d.toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
-  function dateArrived(i){ return today >= dateFor(i); }
-  function isOpen(i){ return dateArrived(i) && !!DAYS[i]; } // the actual "lot is open" check
-  function total(lot){ var s=lot.scores; return Math.round((+s.acidity + +s.sweetness + +s.balance + +s.flavor + (lot.recipeFit?0:4))*10)/10; }
-  function escapeHtml(s){
-    return String(s==null?'':s).replace(/[&<>"']/g, function(c){
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-    });
-  }
+  function fmtDay(day){ return 'Dec ' + day; }
 
   var lockIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   var cupIcon = '<svg class="cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h13a3 3 0 0 1 0 6h-1"/><path d="M4 9v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V9"/><path d="M8 3c-.5 1 .5 1.5 0 3M12 3c-.5 1 .5 1.5 0 3"/></svg>';
@@ -273,123 +249,118 @@
   var checkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>';
   var crossIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
-  // ---- progress -------------------------------------------------------
-  var dayNumber;
-  if (today < START) dayNumber = 0;
-  else dayNumber = Math.max(1, Math.min(24, Math.round((today-START)/86400000)+1));
-  var label = document.getElementById('progress-label'), fill = document.getElementById('progress-fill');
-  if (dayNumber === 0){ label.textContent='Starts Dec 1'; fill.style.width='0%'; }
-  else if (today > dateFor(23)){ label.textContent='All 24 days complete'; fill.style.width='100%'; }
-  else { label.textContent='Day '+dayNumber+' of 24'; fill.style.width=Math.round(dayNumber/24*100)+'%'; }
+  function render(site){
+    var byDay = {};
+    (site.days || []).forEach(function(d){ byDay[d.day] = d; });
 
-  // ---- leaderboard (only lots that are ACTUALLY open count) -------------
-  var board = document.getElementById('leaderboard');
-  var openCount = 0;
-  for (var k=0;k<24;k++){ if (isOpen(k)) openCount++; }
-  var ranked = DAYS.map(function(lot,i){ return isOpen(i) ? {lot:lot,day:i+1} : null; })
-                   .filter(Boolean)
-                   .sort(function(a,b){ return total(b.lot)-total(a.lot); })
-                   .slice(0,5);
-  document.getElementById('board-cnt').textContent = openCount ? (openCount+' of 24 scored') : '';
-  if (!ranked.length){
-    board.innerHTML = '<p class="empty">Fills in as the doors open — first cup is today.</p>';
-  } else {
-    board.innerHTML = ranked.map(function(r,i){
-      return '<div class="rank-row"><span class="r">#'+(i+1)+'</span>'+
-        '<span class="nm">'+escapeHtml(r.lot.name)+'</span>'+
-        '<span class="tt">'+total(r.lot)+'</span></div>';
-    }).join('');
+    // ---- progress (time only) --------------------------------------------
+    var cur = CC.currentDay(today);
+    var label = document.getElementById('progress-label'), fill = document.getElementById('progress-fill');
+    if (cur === 0){ label.textContent='Starts Dec 1'; fill.style.width='0%'; }
+    else if (cur > CC.DAYS){ label.textContent='All 24 days complete'; fill.style.width='100%'; }
+    else { label.textContent='Day '+cur+' of 24'; fill.style.width=Math.round(cur/24*100)+'%'; }
+
+    // ---- leaderboard (from snapshot) ---------------------------------------
+    var board = document.getElementById('leaderboard');
+    document.getElementById('board-cnt').textContent = site.openCount ? (site.openCount+' of 24 scored') : '';
+    var ranked = (site.top5 || []).map(function(day){ return byDay[day]; }).filter(Boolean);
+    if (!ranked.length){
+      board.innerHTML = '<p class="empty">Fills in as the doors open — first cup is today.</p>';
+    } else {
+      board.innerHTML = ranked.map(function(d,i){
+        return '<div class="rank-row"><span class="r">#'+(i+1)+'</span>'+
+          '<span class="nm">'+esc(d.name)+'</span>'+
+          '<span class="tt">'+esc(d.total)+'</span></div>';
+      }).join('');
+    }
+
+    // ---- grid ----------------------------------------------------------------
+    var grid = document.getElementById('grid');
+    document.getElementById('grid-cnt').textContent = (site.openCount||0) + ' of 24 opened';
+    for (var day=1; day<=CC.DAYS; day++){
+      var d = byDay[day], el = document.createElement('div');
+      var state = d ? 'open' : (CC.dayStarted(day, today) ? 'brewing' : 'locked');
+      if (state === 'locked'){
+        el.className = 'tile locked gilt';
+        el.innerHTML = '<span class="cA"></span><span class="cB"></span>'+
+          '<div class="num">Day '+day+' '+lockIcon+'</div>'+
+          '<div class="big">'+day+'</div><div class="when">Opens '+fmtDay(day)+'</div>';
+      } else if (state === 'brewing'){
+        el.className = 'tile brewing gilt';
+        el.innerHTML = '<span class="cA"></span><span class="cB"></span>'+
+          '<div class="num">Day '+day+'</div>'+cupIcon+
+          '<div class="when">Brewing — check back once today&#39;s lot is scored</div>';
+      } else {
+        el.className = 'tile filled gilt';
+        el.innerHTML = '<span class="cA"></span><span class="cB"></span>'+
+          '<div class="num">Day '+day+'</div>'+
+          '<div class="bean">'+esc(d.name)+'</div>'+
+          '<div class="mini">'+
+            CC.SCORE_KEYS.map(function(k){ return '<i><b style="--w:'+(+d.scores[k]*10)+'%"></b></i>'; }).join('')+
+          '</div>'+
+          '<div class="total"><span class="t">'+esc(d.total)+'</span><span class="of">/ 40</span></div>';
+        el.addEventListener('click', openExpanded.bind(null, d));
+      }
+      grid.appendChild(el);
+    }
+
+    // ---- behind-the-cups strip (shown once the photo's day has started, CET) ----
+    var strip = document.getElementById('strip');
+    var shown = (site.media || []).filter(function(m){ return CC.dayStarted(m.day, today); })
+                                  .sort(function(a,b){ return b.day-a.day; });
+    if (!shown.length){ document.getElementById('strip-section').style.display='none'; }
+    document.getElementById('strip-cnt').textContent = shown.length ? shown.length+' so far' : '';
+    shown.forEach(function(m){
+      var el = document.createElement('div');
+      el.className = 'media gilt';
+      el.innerHTML = '<span class="cA"></span><span class="cB"></span><span class="day">Day '+m.day+'</span>'+
+        '<img src="'+esc(m.file)+'" alt="'+esc(m.caption||'')+'" loading="lazy">'+
+        (m.caption ? '<div class="cap">'+esc(m.caption)+'</div>' : '');
+      strip.appendChild(el);
+    });
+    document.querySelectorAll('.strip-nav').forEach(function(b){
+      b.addEventListener('click', function(){
+        var step = (strip.querySelector('.media')||{offsetWidth:250}).offsetWidth + 14;
+        strip.scrollBy({left: b.classList.contains('next') ? step : -step, behavior:'smooth'});
+      });
+    });
   }
 
-  // ---- grid ---------------------------------------------------------------
-  var grid = document.getElementById('grid');
-  document.getElementById('grid-cnt').textContent = openCount + ' of 24 opened';
-
-  DAYS.forEach(function(lot,i){
-    var d = dateFor(i), arrived = dateArrived(i), open = isOpen(i), el = document.createElement('div');
-    if (!arrived){
-      el.className = 'tile locked gilt';
-      el.innerHTML = '<span class="cA"></span><span class="cB"></span>'+
-        '<div class="num">Day '+(i+1)+' '+lockIcon+'</div>'+
-        '<div class="big">'+(i+1)+'</div><div class="when">Opens '+fmtDate(d)+'</div>';
-    } else if (!open){
-      el.className = 'tile brewing gilt';
-      el.innerHTML = '<span class="cA"></span><span class="cB"></span>'+
-        '<div class="num">Day '+(i+1)+'</div>'+cupIcon+
-        '<div class="when">Brewing — check back once today&#39;s lot is scored</div>';
-    } else {
-      el.className = 'tile filled gilt';
-      el.innerHTML = '<span class="cA"></span><span class="cB"></span>'+
-        '<div class="num">Day '+(i+1)+'</div>'+
-        '<div class="bean">'+escapeHtml(lot.name)+'</div>'+
-        '<div class="mini">'+
-          ['acidity','sweetness','balance','flavor'].map(function(k){
-            return '<i><b style="--w:'+(lot.scores[k]*10)+'%"></b></i>';
-          }).join('')+
-        '</div>'+
-        '<div class="total"><span class="t">'+total(lot)+'</span><span class="of">/ 40</span></div>';
-      el.addEventListener('click', function(){ openExpanded(lot, i); });
-    }
-    grid.appendChild(el);
-  });
-
-  // ---- behind-the-cups strip --------------------------------------------
-  var strip = document.getElementById('strip');
-  var shown = MEDIA.filter(function(m){ return dateArrived(m.day-1); })
-                   .sort(function(a,b){ return b.day-a.day; });
-  if (!shown.length){ document.getElementById('strip-section').style.display='none'; }
-  document.getElementById('strip-cnt').textContent = shown.length ? shown.length+' so far' : '';
-  shown.forEach(function(m){
-    var el = document.createElement('div');
-    el.className = 'media gilt';
-    el.innerHTML = '<span class="cA"></span><span class="cB"></span><span class="day">Day '+m.day+'</span>'+
-      '<img src="'+m.src+'" alt="'+escapeHtml(m.caption||'')+'" loading="lazy">'+
-      (m.caption ? '<div class="cap">'+escapeHtml(m.caption)+'</div>' : '');
-    strip.appendChild(el);
-  });
-  document.querySelectorAll('.strip-nav').forEach(function(b){
-    b.addEventListener('click', function(){
-      var step = (strip.querySelector('.media')||{offsetWidth:250}).offsetWidth + 14;
-      strip.scrollBy({left: b.classList.contains('next') ? step : -step, behavior:'smooth'});
-    });
-  });
-
-  // ---- expanded overlay ---------------------------------------------------
+  // ---- expanded overlay -----------------------------------------------------
   var overlay = document.getElementById('overlay');
   var expandedContent = document.getElementById('expanded-content');
-  function openExpanded(lot, i){
+  function openExpanded(d){
     var rows = [['Acidity','acidity'],['Sweetness','sweetness'],['Balance','balance'],['Flavor','flavor']]
       .map(function(r){
-        var v = lot.scores[r[1]]*10;
+        var v = +d.scores[r[1]]*10;
         return '<div class="ex-row"><span class="label">'+r[0]+'</span>'+
           '<div class="ex-track"><div class="ex-fill" style="width:'+v+'%"></div>'+ball(v)+'</div></div>';
       }).join('');
-    var facts = [['Variety',lot.variety],['Process',lot.process],['Region',lot.region]]
+    var facts = [['Variety',d.variety],['Process',d.process],['Region',d.region]]
       .filter(function(f){ return f[1]; })
-      .map(function(f){ return '<div class="fact"><span class="k">'+f[0]+'</span><span class="v">'+escapeHtml(f[1])+'</span></div>'; }).join('');
+      .map(function(f){ return '<div class="fact"><span class="k">'+f[0]+'</span><span class="v">'+esc(f[1])+'</span></div>'; }).join('');
     var about = facts ? '<div class="ex-block"><p class="bl">About this lot</p>'+facts+'</div>' : '';
-    var notes = String(lot.myNotes || lot.flavorNotes || '').split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+    var notes = d.notes || [];
     var notesHtml = notes.length ?
-      '<div class="ex-notes">'+notes.map(function(n){ return '<span class="note">'+escapeHtml(n)+'</span>'; }).join('<span class="sep" aria-hidden="true">|</span>')+'</div>' : '';
+      '<div class="ex-notes">'+notes.map(function(n){ return '<span class="note">'+esc(n)+'</span>'; }).join('<span class="sep" aria-hidden="true">|</span>')+'</div>' : '';
     expandedContent.innerHTML =
       '<span class="cA"></span><span class="cB"></span>'+
       '<button class="close" aria-label="Close">&times;</button>'+
-      '<p class="ex-eyebrow">Coffee &middot; Day '+(i+1)+' &middot; '+fmtDate(dateFor(i))+'</p>'+
-      '<h3 class="ex-name">'+escapeHtml(lot.name)+'</h3>'+
+      '<p class="ex-eyebrow">Coffee &middot; Day '+d.day+' &middot; '+fmtDay(d.day)+'</p>'+
+      '<h3 class="ex-name">'+esc(d.name)+'</h3>'+
       notesHtml+
       rows+
-      '<div class="ex-recipe"><span class="label">Recipe</span>'+(lot.recipeFit?checkIcon:crossIcon)+'</div>'+
-      '<div class="ex-total"><span class="tl">Total score</span><span class="tn">'+total(lot)+'</span><span class="to">/ 40</span></div>'+
+      '<div class="ex-recipe"><span class="label">Recipe</span>'+(d.recipeFit?checkIcon:crossIcon)+'</div>'+
+      '<div class="ex-total"><span class="tl">Total score</span><span class="tn">'+esc(d.total)+'</span><span class="to">/ 40</span></div>'+
       about+
-      (lot.method ? '<p class="ex-brewed"><span class="k">Brewed as</span> '+escapeHtml(lot.method)+'</p>' : '')+
-      (lot.impression ? '<div class="ex-block impression"><p class="bl">Overall impression</p><p>'+escapeHtml(lot.impression)+'</p></div>' : '');
+      (d.method ? '<p class="ex-brewed"><span class="k">Brewed as</span> '+esc(d.method)+'</p>' : '')+
+      (d.impression ? '<div class="ex-block impression"><p class="bl">Overall impression</p><p>'+esc(d.impression)+'</p></div>' : '');
     expandedContent.querySelector('.close').addEventListener('click', closeExpanded);
     overlay.classList.add('open');
   }
   function closeExpanded(){ overlay.classList.remove('open'); }
   overlay.addEventListener('click', function(e){ if (e.target === overlay) closeExpanded(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeExpanded(); });
-
 })();
 </script>
 </body>
