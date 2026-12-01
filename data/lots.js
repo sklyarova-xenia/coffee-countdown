@@ -1,6 +1,7 @@
 // Kseniia's Coffee Countdown — lot data. Edited by admin.html; can also be edited by hand.
-// A lot stays CLOSED on the site until its date has arrived AND "scores" is filled in.
-// Note: everything in this file is public in the page source, even for closed lots.
+// SOURCE data (all 24 lots). The site does not read this file: it reads data/site.js,
+// which admin.html rebuilds from it. A lot opens on the site only once "scores" is published.
+// Note: the repository is public, so this file is readable on GitHub.
 window.LOTS = [
   {
     "day": 1,
