@@ -2,7 +2,7 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-01T15:05:48.407Z",
+  "generatedAt": "2026-12-01T15:06:38.086Z",
   "openCount": 1,
   "top5": [
     1
@@ -32,5 +32,11 @@ window.SITE = {
       "impression": "Round, creamy body — very drinkable, with a long, pleasant finish. Very nice first impression!"
     }
   ],
-  "media": []
+  "media": [
+    {
+      "day": 1,
+      "caption": "Perfect start",
+      "file": "photos/day01-1796137593226.jpg"
+    }
+  ]
 };
