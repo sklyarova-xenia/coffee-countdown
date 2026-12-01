@@ -2,9 +2,35 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-01T13:07:12.419Z",
-  "openCount": 0,
-  "top5": [],
-  "days": [],
+  "generatedAt": "2026-12-01T15:05:48.407Z",
+  "openCount": 1,
+  "top5": [
+    1
+  ],
+  "days": [
+    {
+      "day": 1,
+      "name": "Colombia Aponte Village Honey",
+      "notes": [
+        "Honeycrisp apple",
+        "butterscotch",
+        "cherry",
+        "vanilla"
+      ],
+      "scores": {
+        "acidity": 8.5,
+        "sweetness": 8,
+        "balance": 9,
+        "flavor": 8.5
+      },
+      "recipeFit": true,
+      "total": 34,
+      "variety": "Field Blend",
+      "process": "Red Honey",
+      "region": "Nariño, Colombia",
+      "method": "OREA Baby O",
+      "impression": "Round, creamy body — very drinkable, with a long, pleasant finish. Very nice first impression!"
+    }
+  ],
   "media": []
 };
