@@ -2,10 +2,11 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-01T15:10:25.513Z",
-  "openCount": 1,
+  "generatedAt": "2026-12-02T09:07:12.118Z",
+  "openCount": 2,
   "top5": [
-    1
+    1,
+    2
   ],
   "days": [
     {
@@ -30,6 +31,28 @@ window.SITE = {
       "region": "Nariño, Colombia",
       "method": "OREA Baby O",
       "impression": "Round, creamy body — very drinkable, with a long, pleasant finish. Very nice first impression!"
+    },
+    {
+      "day": 2,
+      "name": "Ethiopia Anderacha",
+      "notes": [
+        "Plum",
+        "clove",
+        "apricot"
+      ],
+      "scores": {
+        "acidity": 7.5,
+        "sweetness": 8,
+        "balance": 8,
+        "flavor": 9
+      },
+      "recipeFit": true,
+      "total": 32.5,
+      "variety": "Landrace",
+      "process": "Washed",
+      "region": "Gera, Limu, Ethiopia",
+      "method": "Pulsar",
+      "impression": "If I played a game of guessing what coffee is in my cup, a washed Ethiopian wouldn't be my first or even second guess. Main note for me was a clove, but I really like this cup."
     }
   ],
   "media": [
