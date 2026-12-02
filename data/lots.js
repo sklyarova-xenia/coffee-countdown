@@ -27,12 +27,17 @@ window.LOTS = [
     "variety": "Landrace",
     "process": "Washed",
     "region": "Gera, Limu, Ethiopia",
-    "myNotes": "",
+    "myNotes": "Plum, clove, apricot",
     "flavorNotes": "Peach, chamomile, apricot, clove",
-    "scores": null,
+    "scores": {
+      "acidity": 7.5,
+      "sweetness": 8,
+      "balance": 8,
+      "flavor": 9
+    },
     "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "method": "Pulsar",
+    "impression": "If I played a game of guessing what coffee is in my cup, a washed Ethiopian wouldn't be my first or even second guess. Main note for me was a clove, but I really like this cup."
   },
   {
     "day": 3,
