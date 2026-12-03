@@ -54,7 +54,7 @@ window.LOTS = [
       "flavor": 8.5
     },
     "recipeFit": true,
-    "method": "",
+    "method": "V60",
     "impression": ""
   },
   {
