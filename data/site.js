@@ -2,9 +2,10 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-02T09:08:02.051Z",
-  "openCount": 2,
+  "generatedAt": "2026-12-03T06:16:07.134Z",
+  "openCount": 3,
   "top5": [
+    3,
     1,
     2
   ],
@@ -53,6 +54,29 @@ window.SITE = {
       "region": "Gera, Limu, Ethiopia",
       "method": "Pulsar",
       "impression": "If I played a game of guessing what coffee is in my cup, a washed Ethiopian wouldn't be my first or even second guess. Main note for me was a clove, but I really like this cup."
+    },
+    {
+      "day": 3,
+      "name": "Kenya Kiamwangi AA",
+      "notes": [
+        "Pomelo",
+        "rose hip",
+        "cranberry",
+        "chrysanthemum"
+      ],
+      "scores": {
+        "acidity": 9,
+        "sweetness": 8.5,
+        "balance": 8.5,
+        "flavor": 8.5
+      },
+      "recipeFit": true,
+      "total": 34.5,
+      "variety": "SL28, SL34, Ruiru 11",
+      "process": "Washed",
+      "region": "Nyeri, Kenya",
+      "method": "",
+      "impression": ""
     }
   ],
   "media": [
