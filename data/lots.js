@@ -45,9 +45,14 @@ window.LOTS = [
     "variety": "SL28, SL34, Ruiru 11",
     "process": "Washed",
     "region": "Nyeri, Kenya",
-    "myNotes": "",
+    "myNotes": "Pomelo, rose hip, cranberry, chrysanthemum",
     "flavorNotes": "Pomelo, rose hip, cranberry, chrysanthemum",
-    "scores": null,
+    "scores": {
+      "acidity": 9,
+      "sweetness": 8.5,
+      "balance": 8.5,
+      "flavor": 8.5
+    },
     "recipeFit": true,
     "method": "",
     "impression": ""
