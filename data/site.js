@@ -2,7 +2,7 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-03T06:16:07.134Z",
+  "generatedAt": "2026-12-03T06:16:19.879Z",
   "openCount": 3,
   "top5": [
     3,
@@ -75,7 +75,7 @@ window.SITE = {
       "variety": "SL28, SL34, Ruiru 11",
       "process": "Washed",
       "region": "Nyeri, Kenya",
-      "method": "",
+      "method": "V60",
       "impression": ""
     }
   ],
