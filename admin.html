@@ -115,6 +115,7 @@
     <div class="tabs">
       <button data-tab="cards" class="on">Карточки</button>
       <button data-tab="photos">Фото</button>
+      <button data-tab="gt">✦ Golden Ticket</button>
       <button data-tab="settings">Настройки</button>
     </div>
 
@@ -195,6 +196,34 @@ Impression: свободный текст, можно в несколько ст
       </div>
     </div>
 
+    <div id="tab-gt" class="hidden">
+      <div class="card">
+        <h2>Следующие буквы</h2>
+        <p class="sub" style="margin:0 0 6px">Вставь блок от Claude. Каждая буква появится на сайте в свой день, когда опубликована оценка этого дня, и продержится 2 дня. В репозиторий попадают только коды, не буквы.</p>
+        <textarea id="gt-paste" placeholder="Golden Ticket&#10;C page top5&#10;U card name&#10;P"></textarea>
+        <details><summary>Формат</summary>
+<pre class="fmt">Golden Ticket
+CUP                  ← целое слово: по букве в день, места выберутся сами
+C                    ← одна буква: следующий свободный день, место выберется само
+C page top5          ← буква и место
+12 C page top5       ← день, буква и место</pre>
+          <p class="sub" style="margin:8px 0 0">Места:<br>
+            <b>page</b> header · top5 · calendar · photos · legend · footer<br>
+            <b>card</b> name · notes · about · brewed · impression<br>
+            <b>photo</b> top-left · top-right · bottom-left · bottom-right · top · left · right (только если у дня есть фото)</p>
+        </details>
+        <div class="row"><button class="ghost" id="gt-parse">Разобрать</button><button id="gt-apply" class="hidden">Опубликовать</button></div>
+        <div class="parsed" id="gt-parsed"></div>
+        <p class="msg" id="gt-msg"></p>
+      </div>
+      <div class="card">
+        <h2>Уже запланировано</h2>
+        <p class="sub" id="gt-status" style="margin:0 0 8px"></p>
+        <div class="days" id="gt-days"></div>
+        <div class="row"><button class="quiet" id="gt-reveal">Показать буквы</button></div>
+      </div>
+    </div>
+
     <div id="tab-settings" class="hidden">
       <div class="card">
         <h2>Настройки</h2>
@@ -212,13 +241,13 @@ Impression: свободный текст, можно в несколько ст
 </div>
 <div class="busy hidden" id="busy"><span id="busy-t">Публикую…</span></div>
 
-<script src="js/core.js?v=1"></script>
+<script src="js/core.js?v=3"></script>
 <script>
 (function(){
   var CC = window.CC;
   var KEY = 'ccAdmin.v1';
   var cfg = null, token = null;
-  var lots = [], media = [];
+  var lots = [], media = [], drops = null, dataReady = false;
   var editingDay = null;
   var localPreviews = {}; // file path -> object URL for photos not yet deployed
 
@@ -369,10 +398,12 @@ Impression: свободный текст, можно в несколько ст
     show('main', true);
     $('repo-info').textContent = 'Репозиторий: '+cfg.owner+'/'+cfg.repo+' · ветка '+cfg.branch;
     busy(true,'Загружаю данные…');
-    Promise.all([getFile('data/lots.js'), getFile('data/media.js')]).then(function(r){
+    Promise.all([getFile('data/lots.js'), getFile('data/media.js'), getFile('data/drops.js')]).then(function(r){
       lots = r[0] ? parseDataJs(r[0].text,'LOTS') : [];
       media = r[1] ? parseDataJs(r[1].text,'MEDIA') : [];
-      busy(false); renderDays(); renderPhotos(); fillDaySelect();
+      try { drops = r[2] ? parseDataJs(r[2].text,'DROPS') : null; } catch(e){ drops = null; }
+      dataReady = true;
+      busy(false); renderDays(); renderPhotos(); fillDaySelect(); renderGt();
       var problems = CC.validateLots(lots);
       if (problems.length) alert('Внимание, в data/lots.js есть ошибки:\n'+problems.join('\n'));
     }).catch(function(e){ busy(false); alert('Не удалось загрузить данные: '+e.message); });
@@ -386,7 +417,7 @@ Impression: свободный текст, можно в несколько ст
   document.querySelectorAll('.tabs button').forEach(function(b){
     b.addEventListener('click', function(){
       document.querySelectorAll('.tabs button').forEach(function(o){ o.classList.toggle('on', o===b); });
-      ['cards','photos','settings'].forEach(function(t){ show('tab-'+t, t===b.dataset.tab); });
+      ['cards','photos','gt','settings'].forEach(function(t){ show('tab-'+t, t===b.dataset.tab); });
     });
   });
   $('logout').addEventListener('click', function(){ token=null; location.reload(); });
@@ -599,6 +630,62 @@ Impression: свободный текст, можно в несколько ст
       });
     });
   }
+
+  // ---------- Golden Ticket ----------
+  // Kseniia pastes the next letters from Claude; they are encoded here (CC.planRound)
+  // and only the codes are committed to data/drops.js. Plain letters never leave this page.
+  var GT_LABEL = { 'page:header':'страница · шапка', 'page:top5':'страница · Top 5', 'page:calendar':'страница · The calendar',
+    'page:photos':'страница · Behind the cups', 'page:legend':'страница · легенда', 'page:footer':'страница · подвал',
+    'card:name':'карточка · название', 'card:notes':'карточка · ноты', 'card:about':'карточка · About this lot',
+    'card:brewed':'карточка · Brewed as', 'card:impression':'карточка · Overall impression' };
+  function gtLabel(e){ return GT_LABEL[e.place+':'+e.spot] || (e.place==='photo' ? 'фото · '+e.spot : e.place+' '+e.spot); }
+  var gtShow = false, gtPlan = null, gtBasis = null; // gtBasis: the drops file the preview was made from
+  function renderGt(){
+    var L = drops && Array.isArray(drops.letters) ? drops.letters : [], t = todayKey();
+    var last = L.reduce(function(m,e){ return Math.max(m,e.day); }, 0);
+    $('gt-status').textContent = 'Запланировано букв: '+L.length+' из '+(drops&&drops.total||CC.GT.LETTERS)+
+      (last ? ' · последняя — Day '+last+' ('+fmt(last)+')' : '')+(drops&&drops.round ? ' · раунд '+drops.round : '');
+    $('gt-days').innerHTML = L.length ? L.map(function(e){
+      var letter = e.c ? CC.decodeLetter(e.c, e.day) : '';
+      var state = !e.c ? 'прошла' : t > CC.dayKey(e.day)+1 ? 'прошла' : t >= CC.dayKey(e.day) ? 'на сайте' : 'ждёт';
+      return '<div class="day" style="cursor:default"><span class="n">Day '+e.day+'</span><span class="nm">'+esc(gtLabel(e))+'</span>'+
+        '<span class="chip'+(state==='на сайте'?' today':'')+'">'+(gtShow && letter ? esc(letter)+' · ' : '')+state+'</span></div>';
+    }).join('') : '<p class="sub" style="margin:0">Пока ничего.</p>';
+    $('gt-reveal').textContent = gtShow ? 'Скрыть буквы' : 'Показать буквы';
+  }
+  $('gt-reveal').addEventListener('click', function(){ gtShow = !gtShow; renderGt(); });
+  $('gt-parse').addEventListener('click', function(){
+    if (!dataReady) return msg('gt-msg','Данные ещё загружаются — попробуй через пару секунд','err');
+    gtBasis = JSON.stringify(drops);
+    gtPlan = CC.planRound(drops, $('gt-paste').value, todayKey(), { mediaDays: media.map(function(m){ return m.day; }) });
+    var p = gtPlan;
+    $('gt-parsed').innerHTML = p.added.map(function(a){
+      return '<div class="p"><b>Day '+a.day+'</b> · '+fmt(a.day)+' · <b>'+esc(a.letter)+'</b> · '+esc(gtLabel(a))+
+        (p.replaced.indexOf(a.day)>=0 ? ' · <span style="color:var(--err)">заменит букву этого дня</span>' : '')+'</div>';
+    }).join('') + (p.warnings.length ? '<div class="p">'+p.warnings.map(esc).join('<br>')+'</div>' : '') +
+      (p.errors.length ? '<div class="p bad"><div class="e">'+p.errors.map(esc).join('<br>')+'</div></div>' : '');
+    show('gt-apply', !p.errors.length);
+    msg('gt-msg', p.errors.length ? 'Исправь и нажми «Разобрать» ещё раз' : 'Проверь дни и места и нажми «Опубликовать»', p.errors.length?'err':'');
+  });
+  $('gt-apply').addEventListener('click', function(){
+    var p = gtPlan;
+    if (!p || p.errors.length) return;
+    busy(true);
+    // Publish exactly what was previewed: if the file changed since (another device), stop and re-check.
+    getFile('data/drops.js').then(function(f){
+      var latest = null;
+      try { latest = f ? parseDataJs(f.text,'DROPS') : null; } catch(e){}
+      if (JSON.stringify(latest) !== gtBasis){
+        drops = latest; renderGt(); show('gt-apply', false); gtPlan = null;
+        throw new Error('Буквы на сайте изменились с момента проверки (другое устройство?). Нажми «Разобрать» ещё раз.');
+      }
+      return putFile('data/drops.js', b64(te.encode(CC.dropsFileText(p.next))), f && f.sha, 'Golden Ticket: round '+p.next.round)
+        .then(function(){ drops = p.next; return p; });
+    }).then(function(p){
+      busy(false); $('gt-paste').value=''; $('gt-parsed').innerHTML=''; show('gt-apply', false); gtPlan = null; renderGt();
+      msg('gt-msg','Опубликовано ✓ '+p.added.length+' букв(ы). Каждая появится в свой день вместе с оценкой.','ok');
+    }).catch(function(e){ busy(false); msg('gt-msg', e.message, 'err'); });
+  });
 
   start();
 })();

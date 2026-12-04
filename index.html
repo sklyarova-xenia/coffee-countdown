@@ -181,6 +181,86 @@
   footer a:hover{text-decoration:underline}
   footer .note{font-size:12px;color:var(--muted)}
 
+  /* ---- Golden Ticket ---------------------------------------------------- */
+  :root{ --gt-1:#e2ad3f; --gt-2:#9c6512; --gt-3:#d39a2c; --gt-glow:rgba(222,166,52,.55); }
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){ --gt-1:#ffe39a; --gt-2:#d39a3c; --gt-3:#ffcf66; --gt-glow:rgba(255,204,96,.5); } }
+  :root[data-theme="dark"]{ --gt-1:#ffe39a; --gt-2:#d39a3c; --gt-3:#ffcf66; --gt-glow:rgba(255,204,96,.5); }
+  .gt-ink{background:linear-gradient(160deg,var(--gt-1) 8%,var(--gt-2) 52%,var(--gt-3) 92%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .gt{display:inline-block;margin-left:.3em;padding:0 .08em;font:italic 500 18px/1 'Fraunces',Georgia,serif;letter-spacing:0;
+    text-transform:none;vertical-align:baseline;cursor:pointer;user-select:none;-webkit-user-select:none;
+    filter:drop-shadow(0 0 3px var(--gt-glow))}
+  .gt sup{font-style:normal;font-size:.5em;margin-left:1px;vertical-align:.9em}
+  .gt.s15{font-size:15px} .gt.s16{font-size:16px} .gt.s17{font-size:17px} .gt.s20{font-size:20px} .gt.s22{font-size:22px}
+  .media .gt{--gt-1:#ffe39a;--gt-2:#d39a3c;--gt-3:#ffcf66;--gt-glow:rgba(255,204,96,.6);
+    position:absolute;z-index:3;margin:0;filter:drop-shadow(0 0 3px var(--gt-glow)) drop-shadow(0 1px 2px rgba(20,10,8,.6))}
+  .media .gt.p-top-left{top:40px;left:14px} .media .gt.p-top-right{top:12px;right:14px} .media .gt.p-top{top:12px;left:calc(50% - 8px)}
+  .media .gt.p-left{top:calc(50% - 11px);left:12px} .media .gt.p-right{top:calc(50% - 11px);right:12px}
+  .media .gt.p-bottom-left{bottom:12px;left:12px} .media .gt.p-bottom-right{bottom:12px;right:14px}
+  .media.gt-bl .cap{padding-left:36px} .media.gt-br .cap{padding-right:36px}
+  .ex-notes .gt{margin-left:9px}
+  .gift{display:inline-block;width:20px;height:20px;margin-left:.35em;vertical-align:-3px;cursor:pointer;
+    filter:drop-shadow(0 0 3px var(--gt-glow))}
+  .gift svg{width:100%;height:100%;display:block}
+  .gift.s15{width:17px;height:17px} .gift.s22{width:26px;height:26px}
+  .media .gift{position:absolute;z-index:3;margin:0}
+  .media .gift.p-top-left{top:40px;left:14px} .media .gift.p-top-right{top:12px;right:14px} .media .gift.p-top{top:12px;left:calc(50% - 13px)}
+  .media .gift.p-left{top:calc(50% - 13px);left:12px} .media .gift.p-right{top:calc(50% - 13px);right:12px}
+  .media .gift.p-bottom-left{bottom:12px;left:12px} .media .gift.p-bottom-right{bottom:12px;right:14px}
+  #drop-banner{margin-top:0;margin-bottom:30px}
+  .offer{background:var(--card);padding:16px 18px;font-size:14px;line-height:1.6;color:var(--muted)}
+  .offer .h{font:600 17px/1.3 'Fraunces',serif;color:var(--fg);margin:0 0 4px}
+  .offer p{margin:0 0 6px}
+  .drop-body p{font-size:14px;line-height:1.6;color:var(--fg);margin:0 0 10px}
+  .drop-body img,.offer img{display:block;max-width:100%;border-radius:8px;margin:6px 0 10px}
+  .drop-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .drop-code{font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:10px 12px;border-radius:8px;
+    border:1.5px dashed var(--rgold);background:transparent;color:var(--fg);cursor:pointer}
+  .drop-link{display:inline-block;padding:10px 16px;border-radius:99px;background:var(--accent);color:#fff;
+    font:600 13px/1 'Inter';text-decoration:none}
+
+  .gt-btn{position:absolute;top:-6px;right:0;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--rgold);
+    background:var(--card);box-shadow:var(--shadow);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;
+    font:500 17px/1 'Fraunces',serif}
+  .gt-btn span{filter:drop-shadow(0 0 3px var(--gt-glow))}
+  header{position:relative}
+  header .eyebrow{padding-right:42px}
+  @media (max-width:600px){
+    header .eyebrow{padding-right:0}
+    .gt-btn{top:-27px;width:30px;height:30px;font-size:15px}
+  }
+
+  .gtb{background:var(--card);border:1.5px solid var(--rgold-soft);border-radius:12px;padding:18px 20px 20px;
+    font-size:15px;color:var(--fg);line-height:1.6}
+  .gtb .badge{display:inline-block;font:600 11.5px/1 'Inter';letter-spacing:.1em;text-transform:uppercase;color:var(--rgold);
+    border:1.5px solid var(--rgold-soft);border-radius:99px;padding:7px 13px;margin:0 0 14px}
+  .gtb .badge[hidden]{display:none}
+  .gtb .h{font:600 21px/1.25 'Fraunces',serif;color:var(--fg);margin:0 0 8px}
+  .gtb .h .gt-ink{font-weight:500}
+  .gtb p{margin:0}
+  .gtb a{color:var(--fg);font-weight:700;text-decoration:none}
+  .gtb a:hover{text-decoration:underline}
+  .gtb .dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}
+  .gtb .dots[hidden]{display:none}
+  .gtb .dots i{width:11px;height:11px;border-radius:50%;background:color-mix(in srgb,var(--rgold-soft) 35%,var(--card))}
+  .gtb .dots i.on{background:linear-gradient(160deg,var(--gt-1),var(--gt-2));box-shadow:0 0 3px var(--gt-glow)}
+
+  #gt-modal{position:fixed;inset:0;background:var(--overlay);display:none;align-items:center;justify-content:center;
+    padding:20px max(20px,env(safe-area-inset-right,0px)) 20px max(20px,env(safe-area-inset-left,0px));z-index:60}
+  #gt-modal.open{display:flex}
+  #gt-modal .box{background:var(--card);max-width:400px;width:100%;max-height:88vh;overflow-y:auto;padding:26px 24px 22px;
+    font-size:14px;line-height:1.6;color:var(--fg)}
+  #gt-modal h2{font:600 24px/1.2 'Fraunces',serif;margin:0 0 12px}
+  #gt-modal p{margin:0 0 10px}
+  #gt-modal .psst{font-style:italic;color:var(--muted)}
+  #gt-modal .go{display:block;width:100%;margin-top:16px;padding:12px;border-radius:99px;border:1.5px solid var(--rgold);
+    background:var(--accent);color:#fff;font:600 14px/1 'Inter';cursor:pointer}
+
+  #gt-toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;
+    pointer-events:none;transition:opacity .25s,transform .25s;background:var(--card);color:var(--fg);padding:11px 16px;
+    font:600 13.5px/1.3 'Inter';z-index:70;white-space:nowrap}
+  #gt-toast.show{opacity:1;transform:translate(-50%,0)}
+
   @media (max-width:420px){ #grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))} }
   @media (prefers-reduced-motion:no-preference){ .tile{animation:rise .35s ease backwards} }
   @keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
@@ -190,25 +270,28 @@
 <div class="wrap">
   <div class="hero-grid">
     <header>
-      <p class="eyebrow">Onyx Advent Calendar · Dec 1&ndash;24, 2026</p>
+      <button class="gt-btn" id="gt-btn" hidden aria-label="The Golden Ticket: rules"><span class="gt-ink">&#10022;</span></button>
+      <p class="eyebrow" id="gt-at-header">Onyx Advent Calendar · Dec 1&ndash;24, 2026</p>
       <h1>Kseniia's Coffee Countdown</h1>
       <p class="sub">24 coffees, 24 cups, one honest scorecard — mine, cup by cup, through December. Follow along <a href="https://www.instagram.com/sklyarova.xenia" target="_blank" rel="noopener">@sklyarova.xenia</a>.</p>
       <div class="progress"><span id="progress-label">—</span><div class="bar"><div class="fill" id="progress-fill" style="width:0%"></div></div></div>
     </header>
     <div class="board gilt"><span class="cA"></span><span class="cB"></span>
-      <h2>Top 5 so far</h2>
+      <h2 id="gt-at-top5">Top 5 so far</h2>
       <span class="cnt" id="board-cnt"></span>
       <div id="leaderboard"></div>
     </div>
   </div>
 
+  <section id="drop-banner" hidden><div class="offer gilt"></div></section>
+
   <section>
-    <div class="panel-title"><h2>The calendar</h2><span class="cnt" id="grid-cnt"></span></div>
+    <div class="panel-title"><h2 id="gt-at-calendar">The calendar</h2><span class="cnt" id="grid-cnt"></span></div>
     <div id="grid"></div>
   </section>
 
   <section id="strip-section">
-    <div class="panel-title"><h2>Behind the cups</h2><span class="cnt" id="strip-cnt"></span></div>
+    <div class="panel-title"><h2 id="gt-at-photos">Behind the cups</h2><span class="cnt" id="strip-cnt"></span></div>
     <div class="strip-wrap">
       <button class="strip-nav prev" aria-label="Previous">&lsaquo;</button>
       <div id="strip"></div>
@@ -218,23 +301,41 @@
 
   <section>
     <div class="legend gilt"><span class="cA"></span><span class="cB"></span>
-      <p><b>How the scoring works.</b> Each cup is rated on four things from the SCA cupping sheet — Acidity, Sweetness, Balance, Flavor — shown here as plain bars, no numbers, so it's about the shape of the cup, not a grade.</p>
+      <p><b id="gt-at-legend">How the scoring works.</b> Each cup is rated on four things from the SCA cupping sheet — Acidity, Sweetness, Balance, Flavor — shown here as plain bars, no numbers, so it's about the shape of the cup, not a grade.</p>
       <p>My own baseline: an <b>8.5</b> on any one of those means "genuinely great for what it is" — a clean, classic profile with nothing to fault. Anything past 8.5 means something extra showed up — an unexpected fruit, more complexity than the profile promised. So <b>8.5 &times; 4 = 34</b> is roughly where "excellent" starts on the total.</p>
       <p><b>Recipe bonus.</b> If my own brew recipe held a coffee back rather than the bean itself, I add +4 to the total — the bean shouldn't be punished for my choices. The total is still shown out of 40 either way.</p>
     </div>
+  </section>
+
+  <section id="gt-section" hidden>
+    <div class="gtb" id="gt-block"></div>
   </section>
 
   <footer>
     <div class="links">
       <a href="https://www.instagram.com/sklyarova.xenia" target="_blank" rel="noopener">Instagram</a>
     </div>
-    <p class="note">A sklyarova.xenia project · scored cup by cup, no re-dos</p>
+    <p class="note" id="gt-at-footer">A sklyarova.xenia project · scored cup by cup, no re-dos</p>
   </footer>
 </div>
 
 <div id="overlay"><div class="expanded gilt" id="expanded-content"><span class="cA"></span><span class="cB"></span></div></div>
 
-<script src="js/core.js?v=1"></script>
+<div id="gt-modal" role="dialog" aria-modal="true" aria-labelledby="gt-modal-h">
+  <div class="box gilt"><span class="cA"></span><span class="cB"></span>
+    <h2 id="gt-modal-h"><span class="gt-ink">&#10022;</span> The Golden Ticket</h2>
+    <p>Starting today, I&rsquo;m hiding one golden letter on this site every day: on the day&rsquo;s card, in a photo, or somewhere on the page.</p>
+    <p>Each letter stays for 2 days, then it&rsquo;s gone.</p>
+    <p>Collect all 19 letters, one a day in order, to reveal the phrase.</p>
+    <p>DM the phrase to <a href="https://www.instagram.com/sklyarova.xenia" target="_blank" rel="noopener">@sklyarova.xenia</a> by Dec 26, 23:59 CET.</p>
+    <p>&#127942; A prize worth the hunt, revealed on Dec 24. If more than one of you gets it right, I&rsquo;ll pick the winner at random.</p>
+    <p class="psst">Psst&hellip; on three days you&rsquo;ll find a gift as well.</p>
+    <button class="go" id="gt-go">Let&rsquo;s hunt &#10022;</button>
+  </div>
+</div>
+<div id="gt-toast" class="gilt" role="status"><span class="cA"></span><span class="cB"></span><span class="gt-ink">&#10022;</span> <span class="msg">You found a letter! Write it down</span></div>
+
+<script src="js/core.js?v=3"></script>
 <script>
 (function(){
   // The public site does NOT compute anything about scores. It renders
@@ -246,10 +347,31 @@
   var CC = window.CC, esc = CC.escapeHtml;
   var today = CC.todayKey(location.search);
 
+  // Golden Ticket: the current round of letters comes from data/drops.js.
+  // Gifts and the special offer are built but LOCKED: they show only when
+  // GIFTS_ON is true, or locally (127.0.0.1 / localhost) with ?gifts=1 to test.
+  var GIFTS_ON = false;
+  var isLocal = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+  var giftsOn = GIFTS_ON || (isLocal && /[?&]gifts=1(&|$)/.test(location.search));
+  var dropsDay = CC.dropsTodayKey(location.search, location.hostname); // real date on the live site
+  var drops = null;   // what to show now: { total, revealed, drops: [...] }, or null if no drops file
+
   CC.loadData('data/site.js', function(err){
     var site = window.SITE || { openCount:0, top5:[], days:[], media:[] };
     if (err && window.console) console.warn(err.message);
     render(site);
+    CC.loadData('data/drops.js', function(err2){
+      if (err2 || !window.DROPS || typeof window.DROPS !== 'object') return;   // missing or broken: no surprises, no counter
+      var open = (site.days || []).map(function(d){ return d.day; });
+      // Surprises are extras: whatever is wrong with them, the site above stays as it is.
+      try {
+        drops = CC.liveDrops(window.DROPS, open, dropsDay, { gifts: giftsOn });
+        showDrops();
+      } catch (e) {
+        drops = null;
+        if (window.console) console.warn('Golden Ticket skipped:', e && e.message);
+      }
+    });
   });
 
   function fmtDay(day){ return 'Dec ' + day; }
@@ -326,6 +448,7 @@
     shown.forEach(function(m){
       var el = document.createElement('div');
       el.className = 'media gilt';
+      el.setAttribute('data-day', m.day);
       el.innerHTML = '<span class="cA"></span><span class="cB"></span><span class="day">Day '+m.day+'</span>'+
         '<img src="'+esc(m.file)+'" alt="'+esc(m.caption||'')+'" loading="lazy">'+
         (m.caption ? '<div class="cap">'+esc(m.caption)+'</div>' : '');
@@ -337,6 +460,166 @@
         strip.scrollBy({left: b.classList.contains('next') ? step : -step, behavior:'smooth'});
       });
     });
+
+    renderHunt();
+  }
+
+  // ---- Golden Ticket & surprises ----------------------------------------------
+  // js/core.js decides what is live (CC.liveDrops); this page only places it.
+  // Without data/drops.js the site works as before, just without surprises.
+  var phase = CC.huntPhase(today);
+  function dropsWhere(test){ return drops ? drops.drops.filter(test) : []; }
+
+  var PAGE_SIZE = { header:'s17', top5:'s20', calendar:'s20', photos:'s20', legend:'s16', footer:'s16' };
+  var CARD_SIZE = { name:'s20', notes:'s16', about:'s17', brewed:'s16', impression:'s17' };
+  function tappable(el, label, onTap){
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('aria-label', label);
+    function go(e){ e.stopPropagation(); onTap(); }
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
+    return el;
+  }
+  function letterEl(t, cls){
+    var s = document.createElement('span');
+    s.className = 'gt gt-ink ' + (cls||'');
+    s.innerHTML = esc(t.letter) + '<sup aria-hidden="true">&#10022;</sup>';
+    return tappable(s, 'Golden letter ' + t.letter, function(){ toast('You found a letter! Write it down'); });
+  }
+  var baubleSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gtb" x1="0" y1="0" x2="1" y2="1">'+
+    '<stop offset="0" stop-color="var(--gt-1)"/><stop offset=".55" stop-color="var(--gt-2)"/><stop offset="1" stop-color="var(--gt-3)"/></linearGradient></defs>'+
+    '<rect x="10" y="2.5" width="4" height="3.5" rx="1" fill="var(--gt-2)"/><circle cx="12" cy="14" r="8" fill="url(#gtb)"/>'+
+    '<path d="M5 12.5c4 2 10 2 14 0" stroke="var(--card)" stroke-width="1.2" fill="none" opacity=".7"/>'+
+    '<ellipse cx="9" cy="11" rx="2.2" ry="1.4" fill="#fff" opacity=".45"/></svg>';
+  function giftEl(g, cls){
+    var s = document.createElement('span');
+    s.className = 'gift ' + (cls||'');
+    s.innerHTML = baubleSvg;
+    return tappable(s, 'A gift: ' + g.title, function(){ openGift(g); });
+  }
+  function dropEl(d, cls){ return d.type === 'letter' ? letterEl(d, cls) : giftEl(d, cls); }
+
+  var toastTimer;
+  function toast(msg){
+    var t = document.getElementById('gt-toast');
+    t.querySelector('.msg').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  var SEEN = 'cc.goldenTicket.rulesSeen';
+  function openRules(){ document.getElementById('gt-modal').classList.add('open'); document.getElementById('gt-go').focus(); }
+  function closeRules(){
+    document.getElementById('gt-modal').classList.remove('open');
+    try { localStorage.setItem(SEEN, '1'); } catch(e){}
+  }
+
+  // Box under the legend, the ✦ button and the rules pop-up: public dates only.
+  function renderHunt(){
+    if (phase === 'before') return;
+    var block = document.getElementById('gt-block');
+    document.getElementById('gt-section').hidden = false;
+    if (phase === 'over'){
+      block.innerHTML = '<p class="h"><span class="gt-ink">&#10022;</span> The hunt is over.</p>'+
+        '<p>Thank you for playing! The winner will be announced on Instagram.</p>';
+      return;
+    }
+    block.innerHTML =
+      '<span class="badge" id="gt-count" hidden></span>'+
+      '<p class="h"><span class="gt-ink">&#10022;</span> The Golden Ticket: the hunt is on</p>'+
+      '<p>Every day a golden letter hides somewhere on this site and stays for 2 days. Collect all 19 in order to reveal the phrase and DM it to '+
+        '<a href="https://www.instagram.com/sklyarova.xenia" target="_blank" rel="noopener">@sklyarova.xenia</a> by Dec 26. '+
+        'A prize worth the hunt, revealed on Dec 24.</p>'+
+      '<div class="dots" id="gt-dots" aria-hidden="true" hidden></div>';
+    var btn = document.getElementById('gt-btn');
+    btn.hidden = false;
+    btn.addEventListener('click', openRules);
+    document.getElementById('gt-go').addEventListener('click', closeRules);
+    document.getElementById('gt-modal').addEventListener('click', function(e){ if (e.target.id === 'gt-modal') closeRules(); });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && document.getElementById('gt-modal').classList.contains('open')) closeRules();
+    });
+    var seen = false;
+    try { seen = localStorage.getItem(SEEN) === '1'; } catch(e){}
+    if (CC.rulesAutoOpen(today) && !seen) openRules();
+  }
+
+  // Place the live drops (runs once both site.js and drops.js are in).
+  function showDrops(){
+    var count = document.getElementById('gt-count');
+    if (count && phase === 'on'){
+      var total = drops.total || CC.GT.LETTERS, n = Math.max(0, Math.min(total, drops.revealed || 0)), dots = '';
+      for (var i = 0; i < total; i++) dots += '<i' + (i < n ? ' class="on"' : '') + '></i>';
+      count.textContent = 'Letters revealed: ' + n + ' / ' + total;
+      count.hidden = false;
+      var dotsEl = document.getElementById('gt-dots');
+      dotsEl.innerHTML = dots;
+      dotsEl.hidden = false;
+    }
+    dropsWhere(function(d){ return d.place === 'page'; }).forEach(function(d){
+      if (d.type === 'offer') return showOffer(d);
+      var at = document.getElementById('gt-at-' + d.spot);
+      if (!at) return;
+      var el = dropEl(d, PAGE_SIZE[d.spot]);
+      if (d.spot === 'legend') at.parentNode.insertBefore(el, at.nextSibling); else at.appendChild(el);
+    });
+    var done = {};
+    dropsWhere(function(d){ return d.place === 'photo'; }).forEach(function(d){
+      var key = d.day + d.spot;
+      var photo = document.querySelector('.media[data-day="' + d.day + '"]');   // first photo of that day
+      if (!photo || done[key]) return;
+      done[key] = true;
+      photo.appendChild(dropEl(d, 's22 p-' + d.spot));
+      if (d.spot === 'bottom-left') photo.classList.add('gt-bl');
+      if (d.spot === 'bottom-right') photo.classList.add('gt-br');
+    });
+  }
+
+  // Letters and gifts hidden in a day's card (called when the card opens).
+  function placeInCard(day){
+    var sel = { name:'.ex-name', notes:'.ex-notes', about:'.ex-block.about .bl', brewed:'.ex-brewed', impression:'.ex-block.impression .bl' };
+    dropsWhere(function(d){ return d.place === 'card' && d.day === day; }).forEach(function(d){
+      var at = sel[d.spot] && expandedContent.querySelector(sel[d.spot]);
+      if (at) at.appendChild(dropEl(d, CARD_SIZE[d.spot]));
+    });
+  }
+
+  // Shared look for a gift card and the offer banner: all text set as text.
+  function dropBody(d, box){
+    (d.body || []).forEach(function(p){ var el = document.createElement('p'); el.textContent = p; box.appendChild(el); });
+    if (d.image){ var img = document.createElement('img'); img.src = d.image; img.alt = ''; img.loading = 'lazy'; box.appendChild(img); }
+    var row = document.createElement('div'); row.className = 'drop-actions';
+    if (d.code){
+      var code = document.createElement('button'); code.type = 'button'; code.className = 'drop-code';
+      code.textContent = d.code; code.title = 'Copy';
+      code.addEventListener('click', function(){
+        if (navigator.clipboard) navigator.clipboard.writeText(d.code).then(function(){ toast('Code copied'); }, function(){});
+      });
+      row.appendChild(code);
+    }
+    if (d.link){
+      var a = document.createElement('a'); a.href = d.link; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'drop-link'; a.textContent = d.linkText || 'Open'; row.appendChild(a);
+    }
+    if (row.children.length) box.appendChild(row);
+  }
+  function openGift(g){
+    expandedContent.innerHTML = '<span class="cA"></span><span class="cB"></span><button class="close" aria-label="Close">&times;</button>'+
+      '<p class="ex-eyebrow">A gift for you</p><h3 class="ex-name"></h3><div class="drop-body"></div>';
+    expandedContent.querySelector('.ex-name').textContent = g.title;
+    dropBody(g, expandedContent.querySelector('.drop-body'));
+    expandedContent.querySelector('.close').addEventListener('click', closeExpanded);
+    overlay.classList.add('open');
+  }
+  function showOffer(o){
+    var sec = document.getElementById('drop-banner');
+    var box = sec.querySelector('.offer');
+    box.innerHTML = '<span class="cA"></span><span class="cB"></span><p class="h"></p>';
+    box.querySelector('.h').textContent = o.title;
+    dropBody(o, box);
+    sec.hidden = false;
   }
 
   // ---- expanded overlay -----------------------------------------------------
@@ -352,7 +635,7 @@
     var facts = [['Variety',d.variety],['Process',d.process],['Region',d.region]]
       .filter(function(f){ return f[1]; })
       .map(function(f){ return '<div class="fact"><span class="k">'+f[0]+'</span><span class="v">'+esc(f[1])+'</span></div>'; }).join('');
-    var about = facts ? '<div class="ex-block"><p class="bl">About this lot</p>'+facts+'</div>' : '';
+    var about = facts ? '<div class="ex-block about"><p class="bl">About this lot</p>'+facts+'</div>' : '';
     var notes = d.notes || [];
     var notesHtml = notes.length ?
       '<div class="ex-notes">'+notes.map(function(n){ return '<span class="note">'+esc(n)+'</span>'; }).join('<span class="sep" aria-hidden="true">|</span>')+'</div>' : '';
@@ -368,6 +651,7 @@
       about+
       (d.method ? '<p class="ex-brewed"><span class="k">Brewed as</span> '+esc(d.method)+'</p>' : '')+
       (d.impression ? '<div class="ex-block impression"><p class="bl">Overall impression</p><p>'+esc(d.impression)+'</p></div>' : '');
+    try { placeInCard(d.day); } catch (e) { if (window.console) console.warn('Golden Ticket skipped in card:', e && e.message); }
     expandedContent.querySelector('.close').addEventListener('click', closeExpanded);
     overlay.classList.add('open');
   }
