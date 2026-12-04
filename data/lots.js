@@ -63,12 +63,17 @@ window.LOTS = [
     "variety": "S795",
     "process": "Washed",
     "region": "Chikmagalur, India",
-    "myNotes": "",
+    "myNotes": "caramel, blood orange, smoked almond",
     "flavorNotes": "Blood orange, caramel, pineapple, almond pastry",
-    "scores": null,
+    "scores": {
+      "acidity": 8,
+      "sweetness": 7.5,
+      "balance": 7.5,
+      "flavor": 7.5
+    },
     "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "method": "Origami",
+    "impression": "Wait for this cup to cool down before you judge it — the cooler it got, the more it opened up and the more I liked it. I brewed it with the recipe Onyx provides in their brew guide and picked up slightly different notes than the ones listed. I really liked the aftertaste — long, lingering and pleasant."
   },
   {
     "day": 5,

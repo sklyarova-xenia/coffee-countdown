@@ -2,12 +2,13 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-03T06:16:19.879Z",
-  "openCount": 3,
+  "generatedAt": "2026-12-04T07:16:51.364Z",
+  "openCount": 4,
   "top5": [
     3,
     1,
-    2
+    2,
+    4
   ],
   "days": [
     {
@@ -77,6 +78,28 @@ window.SITE = {
       "region": "Nyeri, Kenya",
       "method": "V60",
       "impression": ""
+    },
+    {
+      "day": 4,
+      "name": "India Ginimao Estate",
+      "notes": [
+        "caramel",
+        "blood orange",
+        "smoked almond"
+      ],
+      "scores": {
+        "acidity": 8,
+        "sweetness": 7.5,
+        "balance": 7.5,
+        "flavor": 7.5
+      },
+      "recipeFit": true,
+      "total": 30.5,
+      "variety": "S795",
+      "process": "Washed",
+      "region": "Chikmagalur, India",
+      "method": "Origami",
+      "impression": "Wait for this cup to cool down before you judge it — the cooler it got, the more it opened up and the more I liked it. I brewed it with the recipe Onyx provides in their brew guide and picked up slightly different notes than the ones listed. I really liked the aftertaste — long, lingering and pleasant."
     }
   ],
   "media": [
