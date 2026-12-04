@@ -9,5 +9,10 @@ window.MEDIA = [
     "day": 2,
     "caption": "Unusual cup",
     "file": "photos/day02-1796202477623.jpg"
+  },
+  {
+    "day": 4,
+    "caption": "Coffee from India? Let's see how it tastes",
+    "file": "photos/day04-1796368998432.jpg"
   }
 ];
