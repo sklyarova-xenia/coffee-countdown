@@ -83,9 +83,14 @@ window.LOTS = [
     "region": "Gedeb, Ethiopia",
     "myNotes": "",
     "flavorNotes": "Grilled peach, earl grey, milk chocolate, berries",
-    "scores": null,
+    "scores": {
+      "acidity": 7.5,
+      "sweetness": 8.5,
+      "balance": 8,
+      "flavor": 8.5
+    },
     "recipeFit": true,
-    "method": "",
+    "method": "AeroPress",
     "impression": ""
   },
   {
