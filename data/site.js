@@ -2,14 +2,14 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-05T16:09:20.142Z",
-  "openCount": 5,
+  "generatedAt": "2026-12-06T11:34:29.021Z",
+  "openCount": 6,
   "top5": [
     3,
     1,
     2,
     5,
-    4
+    6
   ],
   "days": [
     {
@@ -124,6 +124,29 @@ window.SITE = {
       "region": "Gedeb, Ethiopia",
       "method": "AeroPress",
       "impression": ""
+    },
+    {
+      "day": 6,
+      "name": "Costa Rica Las Lajas Natural",
+      "notes": [
+        "Sweet cherry",
+        "rum",
+        "milk chocolate",
+        "hibiscus"
+      ],
+      "scores": {
+        "acidity": 7.5,
+        "sweetness": 8,
+        "balance": 7.5,
+        "flavor": 8
+      },
+      "recipeFit": true,
+      "total": 31,
+      "variety": "Catuai, Caturra",
+      "process": "Natural",
+      "region": "Central Valley, Costa Rica",
+      "method": "orea baby O",
+      "impression": "Nice cup! But something missing, maybe I have to brew in a different device"
     }
   ],
   "media": [
