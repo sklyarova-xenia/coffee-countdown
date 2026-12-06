@@ -99,12 +99,17 @@ window.LOTS = [
     "variety": "Catuai, Caturra",
     "process": "Natural",
     "region": "Central Valley, Costa Rica",
-    "myNotes": "",
+    "myNotes": "Sweet cherry, rum, milk chocolate, hibiscus",
     "flavorNotes": "Pineapple, hibiscus, blueberry, milk chocolate",
-    "scores": null,
+    "scores": {
+      "acidity": 7.5,
+      "sweetness": 8,
+      "balance": 7.5,
+      "flavor": 8
+    },
     "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "method": "orea baby O",
+    "impression": "Nice cup! But something missing, maybe I have to brew in a different device"
   },
   {
     "day": 7,
