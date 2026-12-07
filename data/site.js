@@ -2,14 +2,14 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-06T11:35:29.417Z",
-  "openCount": 6,
+  "generatedAt": "2026-12-07T15:03:51.551Z",
+  "openCount": 7,
   "top5": [
     3,
     1,
+    7,
     2,
-    5,
-    6
+    5
   ],
   "days": [
     {
@@ -147,6 +147,28 @@ window.SITE = {
       "region": "Central Valley, Costa Rica",
       "method": "orea baby O",
       "impression": "Nice cup! But something missing, maybe I have to brew in a different device"
+    },
+    {
+      "day": 7,
+      "name": "Ethiopia Bishan Wate",
+      "notes": [
+        "Apricot",
+        "white tea",
+        "melon"
+      ],
+      "scores": {
+        "acidity": 9,
+        "sweetness": 8.5,
+        "balance": 9,
+        "flavor": 7.5
+      },
+      "recipeFit": true,
+      "total": 34,
+      "variety": "Ethiopian Heirloom",
+      "process": "Washed",
+      "region": "Guji, Ethiopia",
+      "method": "",
+      "impression": ""
     }
   ],
   "media": [
