@@ -117,9 +117,14 @@ window.LOTS = [
     "variety": "Ethiopian Heirloom",
     "process": "Washed",
     "region": "Guji, Ethiopia",
-    "myNotes": "",
+    "myNotes": "Apricot, white tea, melon",
     "flavorNotes": "Apricot, white tea, honeydew melon",
-    "scores": null,
+    "scores": {
+      "acidity": 9,
+      "sweetness": 8.5,
+      "balance": 9,
+      "flavor": 7.5
+    },
     "recipeFit": true,
     "method": "",
     "impression": ""
