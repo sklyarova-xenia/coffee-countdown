@@ -2,8 +2,8 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-07T15:06:24.976Z",
-  "openCount": 7,
+  "generatedAt": "2026-12-08T15:06:31.249Z",
+  "openCount": 8,
   "top5": [
     3,
     1,
@@ -169,6 +169,28 @@ window.SITE = {
       "region": "Guji, Ethiopia",
       "method": "",
       "impression": ""
+    },
+    {
+      "day": 8,
+      "name": "El Salvador Santa Rosa",
+      "notes": [
+        "White grape",
+        "plum",
+        "milk chocolate"
+      ],
+      "scores": {
+        "acidity": 7,
+        "sweetness": 8,
+        "balance": 7.8,
+        "flavor": 7.5
+      },
+      "recipeFit": true,
+      "total": 30.3,
+      "variety": "Pacamara",
+      "process": "Washed",
+      "region": "Chalatenango, El Salvador",
+      "method": "Pulsar",
+      "impression": "Something went wrong with this cup"
     }
   ],
   "media": [
