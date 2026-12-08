@@ -135,12 +135,17 @@ window.LOTS = [
     "variety": "Pacamara",
     "process": "Washed",
     "region": "Chalatenango, El Salvador",
-    "myNotes": "",
+    "myNotes": "White grape, plum, milk chocolate",
     "flavorNotes": "White grape, plum, rose, milk chocolate",
-    "scores": null,
+    "scores": {
+      "acidity": 7,
+      "sweetness": 8,
+      "balance": 7.8,
+      "flavor": 7.5
+    },
     "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "method": "Pulsar",
+    "impression": "Something went wrong with this cup"
   },
   {
     "day": 9,
