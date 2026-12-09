@@ -2,7 +2,7 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-09T15:28:26.623Z",
+  "generatedAt": "2026-12-09T15:29:16.599Z",
   "openCount": 9,
   "top5": [
     3,
@@ -246,6 +246,11 @@ window.SITE = {
       "day": 7,
       "caption": "Semyon’s brew",
       "file": "photos/day07-1796655980089.jpg"
+    },
+    {
+      "day": 9,
+      "caption": "Anaerobic natural - do I like it?",
+      "file": "photos/day09-1796830151648.jpg"
     }
   ]
 };
