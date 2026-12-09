@@ -153,11 +153,16 @@ window.LOTS = [
     "variety": "JARC varieties, local landrace",
     "process": "Anaerobic Natural",
     "region": "Yirgacheffe, Kochere, Ethiopia",
-    "myNotes": "",
+    "myNotes": "mandarin orange, sweet tea, raspberry, floral honey,",
     "flavorNotes": "Raspberry, floral honey, mandarin orange, sweet tea",
-    "scores": null,
+    "scores": {
+      "acidity": 7.5,
+      "sweetness": 8.2,
+      "balance": 8,
+      "flavor": 7.5
+    },
     "recipeFit": true,
-    "method": "",
+    "method": "Origami",
     "impression": ""
   },
   {
