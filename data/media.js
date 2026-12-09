@@ -29,5 +29,10 @@ window.MEDIA = [
     "day": 7,
     "caption": "Semyon’s brew",
     "file": "photos/day07-1796655980089.jpg"
+  },
+  {
+    "day": 9,
+    "caption": "Anaerobic natural - do I like it?",
+    "file": "photos/day09-1796830151648.jpg"
   }
 ];
