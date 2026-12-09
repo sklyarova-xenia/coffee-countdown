@@ -2,8 +2,8 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-08T15:06:31.249Z",
-  "openCount": 8,
+  "generatedAt": "2026-12-09T15:28:26.623Z",
+  "openCount": 9,
   "top5": [
     3,
     1,
@@ -191,6 +191,29 @@ window.SITE = {
       "region": "Chalatenango, El Salvador",
       "method": "Pulsar",
       "impression": "Something went wrong with this cup"
+    },
+    {
+      "day": 9,
+      "name": "Ethiopia Yirgacheffe Biloya Anaerobic",
+      "notes": [
+        "mandarin orange",
+        "sweet tea",
+        "raspberry",
+        "floral honey"
+      ],
+      "scores": {
+        "acidity": 7.5,
+        "sweetness": 8.2,
+        "balance": 8,
+        "flavor": 7.5
+      },
+      "recipeFit": true,
+      "total": 31.2,
+      "variety": "JARC varieties, local landrace",
+      "process": "Anaerobic Natural",
+      "region": "Yirgacheffe, Kochere, Ethiopia",
+      "method": "Origami",
+      "impression": ""
     }
   ],
   "media": [
