@@ -171,12 +171,17 @@ window.LOTS = [
     "variety": "Catuai",
     "process": "Washed",
     "region": "San Andrés, Lempira, Honduras",
-    "myNotes": "",
+    "myNotes": "Asian pear, pecan, tangerine, round",
     "flavorNotes": "Asian pear, pecan, tangerine, round",
-    "scores": null,
+    "scores": {
+      "acidity": 8,
+      "sweetness": 8.5,
+      "balance": 8.5,
+      "flavor": 8
+    },
     "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "method": "Orea",
+    "impression": "Honduras is usually not my go-to region, so this one genuinely surprised me. A super lovely cup — I happily finished every last sip."
   },
   {
     "day": 11,
