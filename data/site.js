@@ -2,14 +2,14 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-09T15:29:16.599Z",
-  "openCount": 9,
+  "generatedAt": "2026-12-10T12:18:27.528Z",
+  "openCount": 10,
   "top5": [
     3,
     1,
     7,
-    2,
-    5
+    10,
+    2
   ],
   "days": [
     {
@@ -214,6 +214,29 @@ window.SITE = {
       "region": "Yirgacheffe, Kochere, Ethiopia",
       "method": "Origami",
       "impression": ""
+    },
+    {
+      "day": 10,
+      "name": "Honduras Claudio Perez",
+      "notes": [
+        "Asian pear",
+        "pecan",
+        "tangerine",
+        "round"
+      ],
+      "scores": {
+        "acidity": 8,
+        "sweetness": 8.5,
+        "balance": 8.5,
+        "flavor": 8
+      },
+      "recipeFit": true,
+      "total": 33,
+      "variety": "Catuai",
+      "process": "Washed",
+      "region": "San Andrés, Lempira, Honduras",
+      "method": "Orea",
+      "impression": "Honduras is usually not my go-to region, so this one genuinely surprised me. A super lovely cup — I happily finished every last sip."
     }
   ],
   "media": [
