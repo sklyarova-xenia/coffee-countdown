@@ -34,5 +34,10 @@ window.MEDIA = [
     "day": 9,
     "caption": "Anaerobic natural - do I like it?",
     "file": "photos/day09-1796830151648.jpg"
+  },
+  {
+    "day": 11,
+    "caption": "Very tasty one!",
+    "file": "photos/day11-1796997089466.jpg"
   }
 ];
