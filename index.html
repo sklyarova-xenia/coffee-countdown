@@ -199,10 +199,10 @@
   .media .gt.p-bottom-left{bottom:12px;left:12px} .media .gt.p-bottom-right{bottom:12px;right:14px}
   .media.gt-bl .cap{padding-left:36px} .media.gt-br .cap{padding-right:36px}
   .ex-notes .gt{margin-left:9px}
-  .gift{display:inline-block;width:20px;height:20px;margin-left:.35em;vertical-align:-3px;cursor:pointer;
+  .gift{display:inline-block;width:32px;height:32px;margin-left:.35em;vertical-align:-7px;cursor:pointer;
     filter:drop-shadow(0 0 3px var(--gt-glow))}
   .gift svg{width:100%;height:100%;display:block}
-  .gift.s15{width:17px;height:17px} .gift.s22{width:26px;height:26px}
+  .gift.s15{width:28px;height:28px} .gift.s22{width:38px;height:38px}
   .media .gift{position:absolute;z-index:3;margin:0}
   .media .gift.p-top-left{top:40px;left:14px} .media .gift.p-top-right{top:12px;right:14px} .media .gift.p-top{top:12px;left:calc(50% - 13px)}
   .media .gift.p-left{top:calc(50% - 13px);left:12px} .media .gift.p-right{top:calc(50% - 13px);right:12px}
@@ -211,6 +211,10 @@
   .offer{background:var(--card);padding:16px 18px;font-size:14px;line-height:1.6;color:var(--muted)}
   .offer .h{font:600 17px/1.3 'Fraunces',serif;color:var(--fg);margin:0 0 4px}
   .offer p{margin:0 0 6px}
+  .drop-body p.dh{font:600 15px/1.3 'Fraunces',serif;color:var(--rgold);margin:16px 0 6px}
+  .drop-body p.dh:first-child{margin-top:4px}
+  .drop-sign{margin-top:18px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font:500 12px/1.4 Inter;color:var(--muted)}
+  .drop-sign span:last-child{color:var(--rgold);font-weight:600}
   .drop-body p{font-size:14px;line-height:1.6;color:var(--fg);margin:0 0 10px}
   .drop-body img,.offer img{display:block;max-width:100%;border-radius:8px;margin:6px 0 10px}
   .drop-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -350,7 +354,7 @@
   // Golden Ticket: the current round of letters comes from data/drops.js.
   // Gifts and the special offer are built but LOCKED: they show only when
   // GIFTS_ON is true, or locally (127.0.0.1 / localhost) with ?gifts=1 to test.
-  var GIFTS_ON = false;
+  var GIFTS_ON = true;
   var isLocal = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   var giftsOn = GIFTS_ON || (isLocal && /[?&]gifts=1(&|$)/.test(location.search));
   var dropsDay = CC.dropsTodayKey(location.search, location.hostname); // real date on the live site
@@ -588,7 +592,7 @@
 
   // Shared look for a gift card and the offer banner: all text set as text.
   function dropBody(d, box){
-    (d.body || []).forEach(function(p){ var el = document.createElement('p'); el.textContent = p; box.appendChild(el); });
+    (d.body || []).forEach(function(p){ var el = document.createElement('p'); if (/^# /.test(p)){ el.className = 'dh'; p = p.slice(2); } el.textContent = p; box.appendChild(el); });
     if (d.image){ var img = document.createElement('img'); img.src = d.image; img.alt = ''; img.loading = 'lazy'; box.appendChild(img); }
     var row = document.createElement('div'); row.className = 'drop-actions';
     if (d.code){
@@ -604,6 +608,11 @@
       a.className = 'drop-link'; a.textContent = d.linkText || 'Open'; row.appendChild(a);
     }
     if (row.children.length) box.appendChild(row);
+    if (d.type === 'gift'){
+      var sign = document.createElement('div'); sign.className = 'drop-sign';
+      sign.innerHTML = '<span>Save it: take a screenshot \u2726</span><span>made by @sklyarova.xenia</span>';
+      box.appendChild(sign);
+    }
   }
   function openGift(g){
     expandedContent.innerHTML = '<span class="cA"></span><span class="cB"></span><button class="close" aria-label="Close">&times;</button>'+

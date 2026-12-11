@@ -59,5 +59,15 @@ window.DROPS = {
       "spot": "calendar"
     }
   ],
-  "gifts": []
+  "gifts": [
+    {
+      "type": "gift",
+      "id": "gift-gloed",
+      "from": "2026-12-12",
+      "until": "2026-12-16",
+      "place": "page",
+      "spot": "header",
+      "p": "eyJ0aXRsZSI6IkdMT0VEOiBteSBob21lbWFkZSBwZWFyIHNwaWNlIHN5cnVwIiwiYm9keSI6WyIjIEluZ3JlZGllbnRzIiwi4oCiIDQwMCBnIENvbmZlcmVuY2UgcGVhciwgZmluZWx5IGRpY2VkIiwi4oCiIDMwMCBnIGNhbmUgc3VnYXIiLCLigKIgMTUwIG1sIHdhdGVyIiwi4oCiIDLigJMzIHN0YXIgYW5pc2UsIDIgY2FyZGFtb20gcG9kcywgMiBjbG92ZXMiLCLigKIgMS41IHRzcCBzcGljZSBtaXggKG1pbmUgaGFzIGNpbm5hbW9uLCBncmVlbiBhbmlzZSwgZmVubmVsLCBjb3JpYW5kZXIsIGdpbmdlciwgbnV0bWVnIGFuZCBibGFjayBwZXBwZXI7IGFueSBvZiB0aGVzZSB3aWxsIGRvKSIsIiMgTWV0aG9kIiwiMS4gUHV0IGV2ZXJ5dGhpbmcgaW4gYSBwb3QuIiwiMi4gU2ltbWVyIGZvciBhYm91dCA0MCBtaW51dGVzIG92ZXIgbWVkaXVtLWxvdyBoZWF0LCBzbyBpdCBkb2Vzbid0IGJ1YmJsZSB0b28gaGFyZC4iLCIzLiBTdHJhaW4sIGFuZCB5b3VyIHN5cnVwIGlzIHJlYWR5LiIsIiMgSG93IEkgdXNlIGl0IiwiMzAgZyBvZiBzeXJ1cCBwZXIgMTUwIG1sIG9mIG1pbGsuIEl0IHdvcmtzIGluIGFueSBtaWxrIGRyaW5rLiJdfQ=="
+    }
+  ]
 };
