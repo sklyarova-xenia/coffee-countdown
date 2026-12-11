@@ -189,12 +189,17 @@ window.LOTS = [
     "variety": "Caturra, Bourbon, Colombia",
     "process": "Natural",
     "region": "Huila, Colombia",
-    "myNotes": "",
+    "myNotes": "Blackberry, black tea, bubblegum, mixed berries",
     "flavorNotes": "Blackberry, black tea, bubblegum, mixed berries",
-    "scores": null,
+    "scores": {
+      "acidity": 9,
+      "sweetness": 9,
+      "balance": 9,
+      "flavor": 9
+    },
     "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "method": "pulsar",
+    "impression": "Very nice! I wish you all can try it!"
   },
   {
     "day": 12,
