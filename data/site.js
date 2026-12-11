@@ -2,14 +2,14 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-10T12:18:27.528Z",
-  "openCount": 10,
+  "generatedAt": "2026-12-11T13:50:58.996Z",
+  "openCount": 11,
   "top5": [
+    11,
     3,
     1,
     7,
-    10,
-    2
+    10
   ],
   "days": [
     {
@@ -237,6 +237,29 @@ window.SITE = {
       "region": "San Andrés, Lempira, Honduras",
       "method": "Orea",
       "impression": "Honduras is usually not my go-to region, so this one genuinely surprised me. A super lovely cup — I happily finished every last sip."
+    },
+    {
+      "day": 11,
+      "name": "Colombia Las Moras Natural",
+      "notes": [
+        "Blackberry",
+        "black tea",
+        "bubblegum",
+        "mixed berries"
+      ],
+      "scores": {
+        "acidity": 9,
+        "sweetness": 9,
+        "balance": 9,
+        "flavor": 9
+      },
+      "recipeFit": true,
+      "total": 36,
+      "variety": "Caturra, Bourbon, Colombia",
+      "process": "Natural",
+      "region": "Huila, Colombia",
+      "method": "pulsar",
+      "impression": "Very nice! I wish you all can try it!"
     }
   ],
   "media": [
