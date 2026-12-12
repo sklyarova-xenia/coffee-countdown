@@ -207,12 +207,17 @@ window.LOTS = [
     "variety": "Bourbon, Typica",
     "process": "Washed",
     "region": "Sierra Mazateca, Oaxaca, Mexico",
-    "myNotes": "",
+    "myNotes": "orange chocolate bonbon, dark chocolate, fig",
     "flavorNotes": "Orange, fig, milk chocolate, tonka bean",
-    "scores": null,
+    "scores": {
+      "acidity": 7,
+      "sweetness": 8,
+      "balance": 7.5,
+      "flavor": 7.5
+    },
     "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "method": "OREA Baby O",
+    "impression": "A long finish with a hint of whisky aged in oak barrels."
   },
   {
     "day": 13,

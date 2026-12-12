@@ -2,8 +2,8 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-11T13:51:33.898Z",
-  "openCount": 11,
+  "generatedAt": "2026-12-12T17:35:20.360Z",
+  "openCount": 12,
   "top5": [
     11,
     3,
@@ -260,6 +260,28 @@ window.SITE = {
       "region": "Huila, Colombia",
       "method": "pulsar",
       "impression": "Very nice! I wish you all can try it!"
+    },
+    {
+      "day": 12,
+      "name": "Mexico Mazateca Mujeres",
+      "notes": [
+        "orange chocolate bonbon",
+        "dark chocolate",
+        "fig"
+      ],
+      "scores": {
+        "acidity": 7,
+        "sweetness": 8,
+        "balance": 7.5,
+        "flavor": 7.5
+      },
+      "recipeFit": true,
+      "total": 30,
+      "variety": "Bourbon, Typica",
+      "process": "Washed",
+      "region": "Sierra Mazateca, Oaxaca, Mexico",
+      "method": "OREA Baby O",
+      "impression": "A long finish with a hint of whisky aged in oak barrels."
     }
   ],
   "media": [
@@ -297,6 +319,11 @@ window.SITE = {
       "day": 9,
       "caption": "Anaerobic natural - do I like it?",
       "file": "photos/day09-1796830151648.jpg"
+    },
+    {
+      "day": 11,
+      "caption": "Very tasty one!",
+      "file": "photos/day11-1796997089466.jpg"
     }
   ]
 };
