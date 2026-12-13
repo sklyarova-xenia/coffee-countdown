@@ -2,8 +2,8 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-12T17:35:20.360Z",
-  "openCount": 12,
+  "generatedAt": "2026-12-13T12:57:52.283Z",
+  "openCount": 13,
   "top5": [
     11,
     3,
@@ -282,6 +282,29 @@ window.SITE = {
       "region": "Sierra Mazateca, Oaxaca, Mexico",
       "method": "OREA Baby O",
       "impression": "A long finish with a hint of whisky aged in oak barrels."
+    },
+    {
+      "day": 13,
+      "name": "Krampus",
+      "notes": [
+        "Brûléed grapefruit",
+        "chocolate cake",
+        "baking spice",
+        "viscous"
+      ],
+      "scores": {
+        "acidity": 7,
+        "sweetness": 7,
+        "balance": 7.5,
+        "flavor": 7
+      },
+      "recipeFit": false,
+      "total": 32.5,
+      "variety": "SL28, SL34, Batian",
+      "process": "Dry Washed",
+      "region": "Nyeri, Kenya",
+      "method": "Pulsar",
+      "impression": "I think, I did something wrong with recipe…"
     }
   ],
   "media": [
