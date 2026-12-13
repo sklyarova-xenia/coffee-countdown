@@ -225,12 +225,17 @@ window.LOTS = [
     "variety": "SL28, SL34, Batian",
     "process": "Dry Washed",
     "region": "Nyeri, Kenya",
-    "myNotes": "",
+    "myNotes": "Brûléed grapefruit, chocolate cake, baking spice, viscous",
     "flavorNotes": "Brûléed grapefruit, chocolate cake, baking spice, viscous",
-    "scores": null,
-    "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "scores": {
+      "acidity": 7,
+      "sweetness": 7,
+      "balance": 7.5,
+      "flavor": 7
+    },
+    "recipeFit": false,
+    "method": "Pulsar",
+    "impression": "I think, I did something wrong with recipe…"
   },
   {
     "day": 14,
