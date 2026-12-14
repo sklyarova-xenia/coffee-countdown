@@ -2,14 +2,14 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-13T12:57:52.283Z",
-  "openCount": 13,
+  "generatedAt": "2026-12-14T13:11:52.101Z",
+  "openCount": 14,
   "top5": [
     11,
     3,
     1,
     7,
-    10
+    14
   ],
   "days": [
     {
@@ -305,6 +305,29 @@ window.SITE = {
       "region": "Nyeri, Kenya",
       "method": "Pulsar",
       "impression": "I think, I did something wrong with recipe…"
+    },
+    {
+      "day": 14,
+      "name": "El Salvador Santa Rosa Honey",
+      "notes": [
+        "Red grape",
+        "rose",
+        "mulberry",
+        "vanilla"
+      ],
+      "scores": {
+        "acidity": 8,
+        "sweetness": 8.5,
+        "balance": 8.5,
+        "flavor": 8.5
+      },
+      "recipeFit": true,
+      "total": 33.5,
+      "variety": "Pacamara",
+      "process": "Red Honey",
+      "region": "Chalatenango, El Salvador",
+      "method": "V60",
+      "impression": ""
     }
   ],
   "media": [
