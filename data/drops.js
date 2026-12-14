@@ -2,7 +2,7 @@
 // Letters are encoded (see js/core.js); finished ones keep their entry with c:"" for the counter.
 window.DROPS = {
   "total": 19,
-  "round": 2,
+  "round": 3,
   "letters": [
     {
       "day": 5,
@@ -24,31 +24,31 @@ window.DROPS = {
     },
     {
       "day": 8,
-      "c": "ygra",
+      "c": "",
       "place": "card",
       "spot": "about"
     },
     {
       "day": 9,
-      "c": "yugr",
+      "c": "",
       "place": "page",
       "spot": "legend"
     },
     {
       "day": 10,
-      "c": "ifez",
+      "c": "",
       "place": "card",
       "spot": "name"
     },
     {
       "day": 11,
-      "c": "geix",
+      "c": "",
       "place": "page",
       "spot": "top5"
     },
     {
       "day": 12,
-      "c": "dgie",
+      "c": "",
       "place": "card",
       "spot": "about"
     },
@@ -57,6 +57,12 @@ window.DROPS = {
       "c": "myzh",
       "place": "page",
       "spot": "calendar"
+    },
+    {
+      "day": 14,
+      "c": "tyki",
+      "place": "page",
+      "spot": "footer"
     }
   ],
   "gifts": [
