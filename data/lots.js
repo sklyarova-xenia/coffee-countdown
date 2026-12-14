@@ -243,11 +243,16 @@ window.LOTS = [
     "variety": "Pacamara",
     "process": "Red Honey",
     "region": "Chalatenango, El Salvador",
-    "myNotes": "",
+    "myNotes": "Red grape, rose, mulberry, vanilla",
     "flavorNotes": "Red grape, rose, mulberry, vanilla",
-    "scores": null,
+    "scores": {
+      "acidity": 8,
+      "sweetness": 8.5,
+      "balance": 8.5,
+      "flavor": 8.5
+    },
     "recipeFit": true,
-    "method": "",
+    "method": "V60",
     "impression": ""
   },
   {
