@@ -2,8 +2,8 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-14T13:11:52.101Z",
-  "openCount": 14,
+  "generatedAt": "2026-12-15T13:21:01.659Z",
+  "openCount": 15,
   "top5": [
     11,
     3,
@@ -327,6 +327,28 @@ window.SITE = {
       "process": "Red Honey",
       "region": "Chalatenango, El Salvador",
       "method": "V60",
+      "impression": ""
+    },
+    {
+      "day": 15,
+      "name": "Colombia Gerson Zambrano Honey",
+      "notes": [
+        "Confectionary",
+        "grapefruit",
+        "white flower"
+      ],
+      "scores": {
+        "acidity": 8,
+        "sweetness": 8,
+        "balance": 8.5,
+        "flavor": 8
+      },
+      "recipeFit": true,
+      "total": 32.5,
+      "variety": "Caturra",
+      "process": "Red Honey",
+      "region": "Huila, Colombia",
+      "method": "Origami",
       "impression": ""
     }
   ],
