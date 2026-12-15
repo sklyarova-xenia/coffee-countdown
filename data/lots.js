@@ -261,11 +261,16 @@ window.LOTS = [
     "variety": "Caturra",
     "process": "Red Honey",
     "region": "Huila, Colombia",
-    "myNotes": "",
+    "myNotes": "Confectionary, grapefruit, white flower",
     "flavorNotes": "Confectionary, grapefruit, kiwi, white flower",
-    "scores": null,
+    "scores": {
+      "acidity": 8,
+      "sweetness": 8,
+      "balance": 8.5,
+      "flavor": 8
+    },
     "recipeFit": true,
-    "method": "",
+    "method": "Origami",
     "impression": ""
   },
   {
