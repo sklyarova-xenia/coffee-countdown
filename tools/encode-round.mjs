@@ -68,7 +68,7 @@ if (giftsFile) {
     if (g.place !== 'page' && !Number.isInteger(g.day)) fail(where + ': card/photo gifts need "day"');
     if (!g.title) fail(where + ': needs a title');
     for (const k of ['image', 'link']) if (g[k] && !/^https:\/\//.test(g[k])) fail(where + ': ' + k + ' must start with https://');
-    const content = { title: g.title, body: g.body || [], image: g.image, link: g.link, linkText: g.linkText, code: g.code };
+    const content = { title: g.title, body: g.body || [], image: g.image, link: g.link, linkText: g.linkText, code: g.code, label: g.label };
     const entry = { type: g.type, id: g.id || g.type + '-' + (i + 1), from: g.from, until: g.until, place: g.place, spot: g.spot,
       p: Buffer.from(JSON.stringify(content), 'utf8').toString('base64') };
     if (g.place !== 'page') entry.day = g.day;
