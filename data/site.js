@@ -2,8 +2,8 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-15T13:21:01.659Z",
-  "openCount": 15,
+  "generatedAt": "2026-12-16T14:51:10.177Z",
+  "openCount": 16,
   "top5": [
     11,
     3,
@@ -349,6 +349,29 @@ window.SITE = {
       "process": "Red Honey",
       "region": "Huila, Colombia",
       "method": "Origami",
+      "impression": ""
+    },
+    {
+      "day": 16,
+      "name": "Panama Hacienda Barbara Catuai Natural",
+      "notes": [
+        "Blackberry compote",
+        "raisin",
+        "spice",
+        "dark chocolate"
+      ],
+      "scores": {
+        "acidity": 7.7,
+        "sweetness": 8.5,
+        "balance": 8,
+        "flavor": 8
+      },
+      "recipeFit": true,
+      "total": 32.2,
+      "variety": "Catuai",
+      "process": "Natural",
+      "region": "Boquete, Panama",
+      "method": "OREA baby O",
       "impression": ""
     }
   ],
