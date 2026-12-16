@@ -158,6 +158,7 @@
       if (httpsOnly(c.image)) d.image = c.image;
       if (httpsOnly(c.link)) { d.link = c.link; d.linkText = cleanText(c.linkText, 40) || 'Open'; }
       if (cleanText(c.code, 40)) d.code = cleanText(c.code, 40);
+      if (cleanText(c.label, 70)) d.label = cleanText(c.label, 70); // gift shown as a pill under the progress bar
       out.drops.push(d);
     });
     return out;
