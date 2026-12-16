@@ -279,11 +279,16 @@ window.LOTS = [
     "variety": "Catuai",
     "process": "Natural",
     "region": "Boquete, Panama",
-    "myNotes": "",
+    "myNotes": "Blackberry compote, raisin, spice, dark chocolate",
     "flavorNotes": "Blackberry compote, dark chocolate, raisin, spice",
-    "scores": null,
+    "scores": {
+      "acidity": 7.7,
+      "sweetness": 8.5,
+      "balance": 8,
+      "flavor": 8
+    },
     "recipeFit": true,
-    "method": "",
+    "method": "OREA baby O",
     "impression": ""
   },
   {
