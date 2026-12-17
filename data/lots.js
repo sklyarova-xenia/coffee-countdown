@@ -297,12 +297,17 @@ window.LOTS = [
     "variety": "SL28, SL34, Batian, Ruiru 11",
     "process": "Natural",
     "region": "Mukurwe-ini, Nyeri County, Kenya",
-    "myNotes": "",
+    "myNotes": "Raspberry, apricot, rhubarb, strawberry candy",
     "flavorNotes": "Raspberry, apricot, rhubarb, strawberry candy",
-    "scores": null,
+    "scores": {
+      "acidity": 9,
+      "sweetness": 8.5,
+      "balance": 8.5,
+      "flavor": 9
+    },
     "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "method": "AeroPress",
+    "impression": "A really clean, pleasant body with a long finish — so good I didn't want to drink anything after it. With every sip, more and more of the flavor notes opened up. Just a lovely cup."
   },
   {
     "day": 18,
