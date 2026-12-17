@@ -2,7 +2,7 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-17T15:09:30.168Z",
+  "generatedAt": "2026-12-17T15:16:56.630Z",
   "openCount": 17,
   "top5": [
     11,
@@ -438,6 +438,11 @@ window.SITE = {
       "day": 11,
       "caption": "Very tasty one!",
       "file": "photos/day11-1796997089466.jpg"
+    },
+    {
+      "day": 17,
+      "caption": "",
+      "file": "photos/day17-1797520612228.jpg"
     }
   ]
 };
