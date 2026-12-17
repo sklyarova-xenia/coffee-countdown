@@ -2,14 +2,14 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-16T14:51:10.177Z",
-  "openCount": 16,
+  "generatedAt": "2026-12-17T15:09:30.168Z",
+  "openCount": 17,
   "top5": [
     11,
+    17,
     3,
     1,
-    7,
-    14
+    7
   ],
   "days": [
     {
@@ -373,6 +373,29 @@ window.SITE = {
       "region": "Boquete, Panama",
       "method": "OREA baby O",
       "impression": ""
+    },
+    {
+      "day": 17,
+      "name": "Kenya Thunguri",
+      "notes": [
+        "Raspberry",
+        "apricot",
+        "rhubarb",
+        "strawberry candy"
+      ],
+      "scores": {
+        "acidity": 9,
+        "sweetness": 8.5,
+        "balance": 8.5,
+        "flavor": 9
+      },
+      "recipeFit": true,
+      "total": 35,
+      "variety": "SL28, SL34, Batian, Ruiru 11",
+      "process": "Natural",
+      "region": "Mukurwe-ini, Nyeri County, Kenya",
+      "method": "AeroPress",
+      "impression": "A really clean, pleasant body with a long finish — so good I didn't want to drink anything after it. With every sip, more and more of the flavor notes opened up. Just a lovely cup."
     }
   ],
   "media": [
