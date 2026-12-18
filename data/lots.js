@@ -315,11 +315,16 @@ window.LOTS = [
     "variety": "Bourbon, Marsellesa, Caturra",
     "process": "Washed",
     "region": "Chiapas, Mexico",
-    "myNotes": "",
+    "myNotes": "Plum, tamarind, sweet pear, star anise",
     "flavorNotes": "Plum, tamarind, sweet pear, star anise",
-    "scores": null,
+    "scores": {
+      "acidity": 8,
+      "sweetness": 8,
+      "balance": 7.5,
+      "flavor": 7.5
+    },
     "recipeFit": true,
-    "method": "",
+    "method": "Pulsar",
     "impression": ""
   },
   {
