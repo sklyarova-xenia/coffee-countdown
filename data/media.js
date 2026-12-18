@@ -44,5 +44,10 @@ window.MEDIA = [
     "day": 17,
     "caption": "",
     "file": "photos/day17-1797520612228.jpg"
+  },
+  {
+    "day": 18,
+    "caption": "",
+    "file": "photos/day18-1797603579657.jpg"
   }
 ];
