@@ -2,8 +2,8 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-17T15:16:56.630Z",
-  "openCount": 17,
+  "generatedAt": "2026-12-18T14:18:47.853Z",
+  "openCount": 18,
   "top5": [
     11,
     17,
@@ -396,6 +396,29 @@ window.SITE = {
       "region": "Mukurwe-ini, Nyeri County, Kenya",
       "method": "AeroPress",
       "impression": "A really clean, pleasant body with a long finish — so good I didn't want to drink anything after it. With every sip, more and more of the flavor notes opened up. Just a lovely cup."
+    },
+    {
+      "day": 18,
+      "name": "Mexico Santa Cruz Tonga",
+      "notes": [
+        "Plum",
+        "tamarind",
+        "sweet pear",
+        "star anise"
+      ],
+      "scores": {
+        "acidity": 8,
+        "sweetness": 8,
+        "balance": 7.5,
+        "flavor": 7.5
+      },
+      "recipeFit": true,
+      "total": 31,
+      "variety": "Bourbon, Marsellesa, Caturra",
+      "process": "Washed",
+      "region": "Chiapas, Mexico",
+      "method": "Pulsar",
+      "impression": ""
     }
   ],
   "media": [
