@@ -351,12 +351,17 @@ window.LOTS = [
     "variety": "Landrace",
     "process": "Washed",
     "region": "Sidama, Keramo, Ethiopia",
-    "myNotes": "",
+    "myNotes": "Pine needles, oolong tea, raisin, caramel",
     "flavorNotes": "Pineapple, oolong tea, raisin, caramel",
-    "scores": null,
+    "scores": {
+      "acidity": 8.5,
+      "sweetness": 8,
+      "balance": 7.5,
+      "flavor": 8.5
+    },
     "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "method": "Orea baby O",
+    "impression": "Between 19 and 20, Semyon choose 20"
   },
   {
     "day": 21,
