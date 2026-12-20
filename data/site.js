@@ -2,8 +2,8 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-20T12:12:43.719Z",
-  "openCount": 19,
+  "generatedAt": "2026-12-20T12:14:06.078Z",
+  "openCount": 20,
   "top5": [
     11,
     17,
@@ -441,6 +441,29 @@ window.SITE = {
       "region": "Huila, Colombia",
       "method": "Origami",
       "impression": "Between 19 and 20, Kseniia choose 19"
+    },
+    {
+      "day": 20,
+      "name": "Ethiopia Faysel Abdosh Keramo",
+      "notes": [
+        "Pine needles",
+        "oolong tea",
+        "raisin",
+        "caramel"
+      ],
+      "scores": {
+        "acidity": 8.5,
+        "sweetness": 8,
+        "balance": 7.5,
+        "flavor": 8.5
+      },
+      "recipeFit": true,
+      "total": 32.5,
+      "variety": "Landrace",
+      "process": "Washed",
+      "region": "Sidama, Keramo, Ethiopia",
+      "method": "Orea baby O",
+      "impression": "Between 19 and 20, Semyon choose 20"
     }
   ],
   "media": [
