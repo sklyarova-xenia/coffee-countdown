@@ -2,8 +2,8 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-18T14:19:43.857Z",
-  "openCount": 18,
+  "generatedAt": "2026-12-20T12:12:43.719Z",
+  "openCount": 19,
   "top5": [
     11,
     17,
@@ -419,6 +419,28 @@ window.SITE = {
       "region": "Chiapas, Mexico",
       "method": "Pulsar",
       "impression": ""
+    },
+    {
+      "day": 19,
+      "name": "Colombia John Diaz Pink Bourbon",
+      "notes": [
+        "grapefruit",
+        "dried apple",
+        "round"
+      ],
+      "scores": {
+        "acidity": 8,
+        "sweetness": 8.5,
+        "balance": 9,
+        "flavor": 8.5
+      },
+      "recipeFit": true,
+      "total": 34,
+      "variety": "Pink Bourbon",
+      "process": "Washed",
+      "region": "Huila, Colombia",
+      "method": "Origami",
+      "impression": "Between 19 and 20, Kseniia choose 19"
     }
   ],
   "media": [
