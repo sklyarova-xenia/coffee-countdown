@@ -333,12 +333,17 @@ window.LOTS = [
     "variety": "Pink Bourbon",
     "process": "Washed",
     "region": "Huila, Colombia",
-    "myNotes": "",
+    "myNotes": "grapefruit, dried apple, round",
     "flavorNotes": "Confectionary, grapefruit, dried apple, round",
-    "scores": null,
+    "scores": {
+      "acidity": 8,
+      "sweetness": 8.5,
+      "balance": 9,
+      "flavor": 8.5
+    },
     "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "method": "Origami",
+    "impression": "Between 19 and 20, Kseniia choose 19"
   },
   {
     "day": 20,
