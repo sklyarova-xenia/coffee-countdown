@@ -369,12 +369,17 @@ window.LOTS = [
     "variety": "Castillo",
     "process": "Strawberry Co-ferment, Red Honey",
     "region": "Armenia, Quindío, Colombia",
-    "myNotes": "",
+    "myNotes": "Strawberry, red fruits, malt, vibrant",
     "flavorNotes": "Strawberry, red fruits, malt, vibrant",
-    "scores": null,
+    "scores": {
+      "acidity": 8,
+      "sweetness": 7.5,
+      "balance": 7.5,
+      "flavor": 7.5
+    },
     "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "method": "Orea baby O",
+    "impression": "Something went wrong…"
   },
   {
     "day": 22,
