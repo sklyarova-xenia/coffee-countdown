@@ -2,8 +2,8 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-20T12:14:06.078Z",
-  "openCount": 20,
+  "generatedAt": "2026-12-21T18:08:23.827Z",
+  "openCount": 21,
   "top5": [
     11,
     17,
@@ -464,6 +464,29 @@ window.SITE = {
       "region": "Sidama, Keramo, Ethiopia",
       "method": "Orea baby O",
       "impression": "Between 19 and 20, Semyon choose 20"
+    },
+    {
+      "day": 21,
+      "name": "Colombia Jairo Arcila Strawberry",
+      "notes": [
+        "Strawberry",
+        "red fruits",
+        "malt",
+        "vibrant"
+      ],
+      "scores": {
+        "acidity": 8,
+        "sweetness": 7.5,
+        "balance": 7.5,
+        "flavor": 7.5
+      },
+      "recipeFit": true,
+      "total": 30.5,
+      "variety": "Castillo",
+      "process": "Strawberry Co-ferment, Red Honey",
+      "region": "Armenia, Quindío, Colombia",
+      "method": "Orea baby O",
+      "impression": "Something went wrong…"
     }
   ],
   "media": [
