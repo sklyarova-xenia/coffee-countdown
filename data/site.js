@@ -2,8 +2,8 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-21T18:08:58.393Z",
-  "openCount": 21,
+  "generatedAt": "2026-12-22T14:44:56.715Z",
+  "openCount": 22,
   "top5": [
     11,
     17,
@@ -487,6 +487,29 @@ window.SITE = {
       "region": "Armenia, Quindío, Colombia",
       "method": "Orea baby O",
       "impression": "Something went wrong…"
+    },
+    {
+      "day": 22,
+      "name": "Colombia Edward Sandoval Chiroso",
+      "notes": [
+        "Grapefruit",
+        "prune",
+        "raw sugar",
+        "minerality"
+      ],
+      "scores": {
+        "acidity": 8.5,
+        "sweetness": 8,
+        "balance": 8,
+        "flavor": 8
+      },
+      "recipeFit": true,
+      "total": 32.5,
+      "variety": "Chiroso",
+      "process": "Washed",
+      "region": "Tolima, Colombia",
+      "method": "V60",
+      "impression": ""
     }
   ],
   "media": [
