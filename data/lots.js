@@ -387,11 +387,16 @@ window.LOTS = [
     "variety": "Chiroso",
     "process": "Washed",
     "region": "Tolima, Colombia",
-    "myNotes": "",
+    "myNotes": "Grapefruit, prune, raw sugar, minerality",
     "flavorNotes": "Grapefruit, prune, raw sugar, minerality",
-    "scores": null,
+    "scores": {
+      "acidity": 8.5,
+      "sweetness": 8,
+      "balance": 8,
+      "flavor": 8
+    },
     "recipeFit": true,
-    "method": "",
+    "method": "V60",
     "impression": ""
   },
   {
