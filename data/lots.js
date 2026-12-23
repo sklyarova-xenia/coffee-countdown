@@ -405,12 +405,17 @@ window.LOTS = [
     "variety": "Maracaturra",
     "process": "Washed",
     "region": "Palencia, Guatemala",
-    "myNotes": "",
+    "myNotes": "yellow fruit, raw sugar, apple, white flower",
     "flavorNotes": "Chamomile, raw sugar, apple, white flower",
-    "scores": null,
+    "scores": {
+      "acidity": 8,
+      "sweetness": 8,
+      "balance": 8,
+      "flavor": 7.5
+    },
     "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "method": "Origami",
+    "impression": "I especially want to highlight the body: round, juicy and so easy to drink."
   },
   {
     "day": 24,

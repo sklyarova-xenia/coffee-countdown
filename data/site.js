@@ -2,8 +2,8 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-22T14:44:56.715Z",
-  "openCount": 22,
+  "generatedAt": "2026-12-23T10:39:40.571Z",
+  "openCount": 23,
   "top5": [
     11,
     17,
@@ -510,6 +510,29 @@ window.SITE = {
       "region": "Tolima, Colombia",
       "method": "V60",
       "impression": ""
+    },
+    {
+      "day": 23,
+      "name": "Guatemala El Socorro Maracaturra",
+      "notes": [
+        "yellow fruit",
+        "raw sugar",
+        "apple",
+        "white flower"
+      ],
+      "scores": {
+        "acidity": 8,
+        "sweetness": 8,
+        "balance": 8,
+        "flavor": 7.5
+      },
+      "recipeFit": true,
+      "total": 31.5,
+      "variety": "Maracaturra",
+      "process": "Washed",
+      "region": "Palencia, Guatemala",
+      "method": "Origami",
+      "impression": "I especially want to highlight the body: round, juicy and so easy to drink."
     }
   ],
   "media": [
