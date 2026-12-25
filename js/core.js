@@ -139,7 +139,8 @@
       var started = open[e.day] && tKey >= dayKey(e.day);
       if (started) out.revealed++;
       var letter = e.c ? decodeLetter(e.c, e.day) : '';
-      if (on && letter && started && tKey <= dayKey(e.day) + 1)
+      var lastKey = (typeof e.last === 'number' && e.last > e.day && e.last <= GT.LAST_DAY) ? dayKey(e.last) : dayKey(e.day) + 1; // optional e.last: a letter may stay longer
+      if (on && letter && started && tKey <= lastKey)
         out.drops.push({ type: 'letter', day: e.day, letter: letter, place: e.place, spot: e.spot });
     });
     out.revealed = Math.min(out.revealed, out.total);

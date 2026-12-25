@@ -116,7 +116,8 @@ window.DROPS = {
       "day": 24,
       "c": "tvrj",
       "place": "card",
-      "spot": "notes"
+      "spot": "notes",
+      "last": 26
     }
   ],
   "gifts": [

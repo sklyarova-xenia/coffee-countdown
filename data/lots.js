@@ -425,9 +425,14 @@ window.LOTS = [
     "region": "Boquete, Panama",
     "myNotes": "",
     "flavorNotes": "White grape, jasmine, black tea, silky",
-    "scores": null,
+    "scores": {
+      "acidity": 8,
+      "sweetness": 8,
+      "balance": 8,
+      "flavor": 8
+    },
     "recipeFit": true,
-    "method": "",
-    "impression": ""
+    "method": "Pulsar",
+    "impression": "The perfect Christmas morning cup: I brewed it very early on Dec 25. Easy to drink, smooth and just lovely."
   }
 ];

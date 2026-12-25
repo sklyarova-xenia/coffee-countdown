@@ -2,8 +2,8 @@
 // Do not edit by hand: changes are overwritten on the next publish. Contains only published days.
 window.SITE = {
   "version": 1,
-  "generatedAt": "2026-12-23T10:39:40.571Z",
-  "openCount": 23,
+  "generatedAt": "2026-12-25T08:36:53.136Z",
+  "openCount": 24,
   "top5": [
     11,
     17,
@@ -533,6 +533,29 @@ window.SITE = {
       "region": "Palencia, Guatemala",
       "method": "Origami",
       "impression": "I especially want to highlight the body: round, juicy and so easy to drink."
+    },
+    {
+      "day": 24,
+      "name": "Panama Chevas Gesha",
+      "notes": [
+        "White grape",
+        "jasmine",
+        "black tea",
+        "silky"
+      ],
+      "scores": {
+        "acidity": 8,
+        "sweetness": 8,
+        "balance": 8,
+        "flavor": 8
+      },
+      "recipeFit": true,
+      "total": 32,
+      "variety": "Gesha",
+      "process": "Washed",
+      "region": "Boquete, Panama",
+      "method": "Pulsar",
+      "impression": "The perfect Christmas morning cup: I brewed it very early on Dec 25. Easy to drink, smooth and just lovely."
     }
   ],
   "media": [
